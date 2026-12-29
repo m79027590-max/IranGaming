@@ -4,4 +4,9 @@ export default defineConfig({
   tanstackStart: {
     server: { entry: "server" },
   },
+  vite: {
+    preview: {
+      allowedHosts: ["irangaming.onrender.com"],
+    },
+  },
 });
