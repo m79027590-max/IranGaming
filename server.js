@@ -19,7 +19,7 @@ if (!process.env.DATABASE_URL || !process.env.SESSION_SECRET) {
 
 const pool = new Pool({
     connectionString: process.env.DATABASE_URL,
-    ssl: production ? { rejectUnauthorized: true } : false
+    ssl: production ? { rejectUnauthorized: false } : false
 });
 
 app.set('trust proxy', production ? 1 : false);
