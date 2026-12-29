@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Iran Server - خرید سرور بازی و معرفی سرورهای ایرانی">
+
+    <title>IRAN SERVER | Gaming Hosting</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+<header class="header">
+
+    <a href="/" class="logo">
+        IRAN<span>SERVER</span>
+    </a>
+
+    <nav class="navigation">
+        <a href="#home">خانه</a>
+        <a href="#games">بازی‌ها</a>
+        <a href="#services">سرویس‌ها</a>
+        <a href="#community">جامعه سرورها</a>
+        <a href="#contact">پشتیبانی</a>
+    </nav>
+
+    <div class="header-actions">
+        <button id="loginBtn" class="btn-outline">
+            ورود / ثبت‌نام
+        </button>
+    </div>
+
+</header>
+
+<main>
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <span class="badge">
+            GAMING SERVER HOSTING
+        </span>
+
+        <h1>
+            دنیای گیمینگت را
+            <span>متفاوت بساز</span>
+        </h1>
+
+        <p>
+            سرور بازی خودت را انتخاب کن،
+            بساز و وارد دنیای حرفه‌ای گیمینگ شو.
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="#games" class="btn-primary">
+                مشاهده بازی‌ها
+            </a>
+
+            <a href="#community" class="btn-secondary">
+                کشف سرورهای ایرانی
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="hero-card">
+
+        <div class="server-status">
+            <span class="status-dot"></span>
+            IRAN SERVER PLATFORM
+        </div>
+
+        <h2>YOUR GAME.</h2>
+        <h2 class="neon">YOUR WORLD.</h2>
+
+        <p>Gaming without limits.</p>
+
+    </div>
+
+</section>
+
+<section class="section" id="games">
+
+    <div class="section-heading">
+        <span>GAME COLLECTION</span>
+        <h2>بازی مورد علاقه‌ات را انتخاب کن</h2>
+    </div>
+
+    <div class="games-grid">
+
+        <article class="game-card">
+            <div class="game-icon">CS</div>
+            <h3>Counter Strike 1.6</h3>
+            <p>سرور اختصاصی کانتر ۱.۶</p>
+            <button onclick="selectGame('cs16')">
+                مشاهده سرویس
+            </button>
+        </article>
+
+        <article class="game-card">
+            <div class="game-icon">CS2</div>
+            <h3>Counter Strike 2</h3>
+            <p>تجربه نسل جدید کانتر</p>
+            <button onclick="selectGame('cs2')">
+                مشاهده سرویس
+            </button>
+        </article>
+
+        <article class="game-card">
+            <div class="game-icon">MC</div>
+            <h3>Minecraft Java</h3>
+            <p>BedWars و Survival</p>
+            <button onclick="selectGame('minecraft-java')">
+                مشاهده سرویس
+            </button>
+        </article>
+
+        <article class="game-card">
+            <div class="game-icon">MC</div>
+            <h3>Minecraft Bedrock</h3>
+            <p>BedWars و Survival</p>
+            <button onclick="selectGame('minecraft-bedrock')">
+                مشاهده سرویس
+            </button>
+        </article>
+
+        <article class="game-card">
+            <div class="game-icon">GTA</div>
+            <h3>GTA V Online</h3>
+            <p>سرویس اختصاصی GTA V</p>
+            <button onclick="selectGame('gta-v')">
+                مشاهده سرویس
+            </button>
+        </article>
+
+        <article class="game-card">
+            <div class="game-icon">SA</div>
+            <h3>GTA San Andreas</h3>
+            <p>SA-MP</p>
+            <button onclick="selectGame('samp')">
+                مشاهده سرویس
+            </button>
+        </article>
+
+    </div>
+
+</section>
+
+<section class="section services" id="services">
+
+    <div class="section-heading">
+        <span>OUR SERVICES</span>
+        <h2>خدمات Iran Server</h2>
+    </div>
+
+    <div class="service-grid">
+
+        <div class="service-box">
+            <h3>🎮 خرید سرور بازی</h3>
+            <p>
+                انتخاب بازی، پلن و مشخصات سرویس.
+            </p>
+        </div>
+
+        <div class="service-box">
+            <h3>📢 تبلیغات سرور</h3>
+            <p>
+                معرفی سرور خود به جامعه گیمینگ ایران.
+            </p>
+        </div>
+
+        <div class="service-box">
+            <h3>👤 پنل مشتریان</h3>
+            <p>
+                مدیریت سفارش‌ها و درخواست‌های پشتیبانی.
+            </p>
+        </div>
+
+        <div class="service-box">
+            <h3>🛡 پشتیبانی</h3>
+            <p>
+                ارتباط با تیم پشتیبانی.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="section community" id="community">
+
+    <div class="section-heading">
+        <span>IRAN GAMING COMMUNITY</span>
+        <h2>سرورهای ایرانی</h2>
+        <p>
+            سرورهای تأییدشده جامعه گیمینگ را کشف کن.
+        </p>
+    </div>
+
+    <div id="serverList" class="server-list">
+        <p>در حال دریافت سرورها...</p>
+    </div>
+
+    <div class="center">
+        <button id="advertiseBtn" class="btn-primary">
+            معرفی سرور من
+        </button>
+    </div>
+
+</section>
+
+<section class="cta">
+
+    <h2>آماده شروع هستی؟</h2>
+
+    <p>
+        دنیای گیمینگ خودت را با Iran Server بساز.
+    </p>
+
+    <a href="#games" class="btn-primary">
+        شروع کن
+    </a>
+
+</section>
+
+</main>
+
+<footer id="contact">
+
+    <div class="footer-logo">
+        IRAN SERVER
+    </div>
+
+    <p>
+        Gaming Server Hosting & Community
+    </p>
+
+    <p>
+        تمامی حقوق متعلق به Iran Server است.
+    </p>
+
+</footer>
+
+<!-- Authentication Modal -->
+
+<div class="modal" id="authModal">
+
+    <div class="modal-content">
+
+        <button class="close-modal" onclick="closeModal()">
+            ×
+        </button>
+
+        <h2>حساب کاربری</h2>
+
+        <input id="username"
+               type="text"
+               placeholder="نام کاربری">
+
+        <input id="email"
+               type="email"
+               placeholder="ایمیل">
+
+        <input id="password"
+               type="password"
+               placeholder="رمز عبور">
+
+        <button class="btn-primary full" onclick="register()">
+            ثبت‌نام
+        </button>
+
+        <button class="btn-secondary full" onclick="login()">
+            ورود
+        </button>
+
+        <p id="authMessage"></p>
+
+    </div>
+
+</div>
+
+<!-- Advertisement Modal -->
+
+<div class="modal" id="advertModal">
+
+    <div class="modal-content">
+
+        <button class="close-modal"
+                onclick="closeAdvertModal()">
+            ×
+        </button>
+
+        <h2>معرفی سرور</h2>
+
+        <input id="advertTitle"
+               placeholder="نام سرور">
+
+        <input id="advertAddress"
+               placeholder="آدرس سرور">
+
+        <input id="advertGame"
+               placeholder="نام بازی">
+
+        <textarea id="advertDescription"
+                  placeholder="توضیحات سرور"></textarea>
+
+        <button class="btn-primary full"
+                onclick="submitAdvertisement()">
+            ارسال برای بررسی
+        </button>
+
+    </div>
+
+</div>
+
+<script src="/js/app.js"></script>
+
+</body>
+</html>
