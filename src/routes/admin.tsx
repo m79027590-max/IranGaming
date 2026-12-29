@@ -553,4 +553,239 @@ export function AdminPage() {
                     <th className="py-2 pl-2 text-left">عملیات</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-border/
+                                <tbody className="divide-y divide-border/60">
+                  {filteredItems.map((item) => (
+                    <tr key={item.id} className="hover:bg-accent/30">
+                      <td className="py-3 pr-2">
+                        <div className="font-bold" dir="ltr">
+                          {item.weapon} | {item.name}
+                        </div>
+                        <div className="text-[11px] text-muted-foreground">
+                          {item.faName}
+                        </div>
+                      </td>
+                      <td className="py-3">
+                        <div className="flex items-center gap-1.5">
+                          <span className="font-mono">{item.wear ?? "—"}</span>
+                          <span
+                            className={cn(
+                              "rounded px-1.5 py-0.5 text-[10px] font-bold",
+                              rarityMeta[item.rarity].className,
+                            )}
+                          >
+                            {rarityMeta[item.rarity].label}
+                          </span>
+                        </div>
+                      </td>
+                      <td className="py-3 font-bold text-primary">
+                        {toman(item.price)}
+                      </td>
+                      <td className="py-3 font-mono">{fa(item.stock)}</td>
+                      <td className="py-3">
+                        {item.instantDelivery ? (
+                          <span className="inline-flex items-center gap-1 text-[11px] text-primary">
+                            <Zap className="size-3" />
+                            ارسال آنی
+                          </span>
+                        ) : (
+                          <span className="text-[11px] text-gold">
+                            قفل {fa(item.tradeLockDays)} روز
+                          </span>
+                        )}
+                      </td>
+                      <td className="py-3 pl-2 text-left">
+                        <div className="flex items-center justify-end gap-1.5">
+                          <button
+                            type="button"
+                            onClick={() => startEdit(item)}
+                            title="ویرایش"
+                            className="rounded-md border p-1.5 hover:bg-accent"
+                          >
+                            <Pencil className="size-3.5" />
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              if (confirm(`آیا «${item.name}» حذف شود؟`)) {
+                                deleteItem(item.id);
+                                toast.success("آیتم حذف شد");
+                              }
+                            }}
+                            title="حذف"
+                            className="rounded-md border border-destructive/30 p-1.5 text-destructive hover:bg-destructive/10"
+                          >
+                            <Trash2 className="size-3.5" />
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </Panel>
+        </div>
+      )}
+
+      {/* تب ۲: سفارش‌ها */}
+      {activeTab === "orders" && (
+        <Panel title="سفارش‌های ثبت‌شده مشتریان">
+          {orders.length === 0 ? (
+            <div className="rounded-xl border border-dashed p-8 text-center text-xs text-muted-foreground">
+              هنوز هیچ سفارشی ثبت نشده است. پس از خرید در بازار، اطلاعات سفارش و
+              Trade URL خریدار در این بخش نشان داده می‌شود.
+            </div>
+          ) : (
+            <div className="space-y-3">
+              {orders.map((ord) => (
+                <div
+                  key={ord.id}
+                  className="rounded-xl border bg-background/50 p-4"
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-b pb-2">
+                    <div className="flex items-center gap-2">
+                      <span className="font-mono font-bold text-primary">
+                        {ord.id}
+                      </span>
+                      <span className="text-xs text-muted-foreground">
+                        ({ord.createdAt})
+                      </span>
+                    </div>
+
+                    <div className="flex items-center gap-2">
+                      <span
+                        className={cn(
+                          "rounded-md px-2 py-0.5 text-xs font-bold",
+                          orderStatusMeta[ord.status].className,
+                        )}
+                      >
+                        {orderStatusMeta[ord.status].label}
+                      </span>
+                      <select
+                        value={ord.status}
+                        onChange={(e) => {
+                          setOrderStatus(ord.id, e.target.value as OrderStatus);
+                          toast.success("وضعیت سفارش تغییر کرد");
+                        }}
+                        className="rounded border bg-background px-2 py-1 text-xs outline-none"
+                      >
+                        <option value="pending">در انتظار</option>
+                        <option value="sending">در حال ارسال</option>
+                        <option value="completed">تکمیل‌شده</option>
+                        <option value="cancelled">لغو شده</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div className="mt-3 grid gap-2 text-xs sm:grid-cols-2">
+                    <div>
+                      <span className="text-muted-foreground">خریدار: </span>
+                      <span className="font-bold">{ord.customer}</span>
+                    </div>
+                    <div>
+                      <span className="text-muted-foreground">جمع کل: </span>
+                      <span className="font-bold text-primary">
+                        {toman(ord.total)}
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="mt-2 rounded-lg bg-card p-2 text-xs">
+                    <span className="text-muted-foreground">Steam Trade URL: </span>
+                    <span className="font-mono select-all text-xs" dir="ltr">
+                      {ord.tradeUrl || "ثبت نشده"}
+                    </span>
+                  </div>
+
+                  <div className="mt-2 flex flex-wrap gap-2 text-xs text-muted-foreground">
+                    <span>اقلام:</span>
+                    {ord.items.map((line, idx) => (
+                      <span
+                        key={idx}
+                        className="rounded bg-secondary px-2 py-0.5 text-foreground"
+                      >
+                        {line.title} × {fa(line.qty)}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </Panel>
+      )}
+
+      {/* تب ۳: مدیریت سرورها */}
+      {activeTab === "servers" && (
+        <Panel title="مدیریت وضعیت سرورهای آنلاین بازی">
+          <div className="grid gap-3 sm:grid-cols-2">
+            {servers.map((s) => (
+              <div
+                key={s.id}
+                className="rounded-xl border bg-background/50 p-4"
+              >
+                <div className="flex items-center justify-between">
+                  <h3 className="font-bold">{s.name}</h3>
+                  <span
+                    className={cn(
+                      "rounded-full px-2 py-0.5 text-[11px] font-bold",
+                      s.status === "online"
+                        ? "bg-primary/20 text-primary"
+                        : "bg-destructive/20 text-destructive",
+                    )}
+                  >
+                    {s.status === "online" ? "روشن" : "خاموش"}
+                  </span>
+                </div>
+                <p className="mt-1 font-mono text-xs text-muted-foreground" dir="ltr">
+                  {s.ip}
+                </p>
+
+                <div className="mt-4 flex gap-2">
+                  {s.status === "offline" ? (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setServerStatus(s.id, "online");
+                        toast.success(`${s.name} روشن شد`);
+                      }}
+                      className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-primary py-1.5 text-xs font-bold text-primary-foreground"
+                    >
+                      <Power className="size-3.5" />
+                      روشن کردن
+                    </button>
+                  ) : (
+                    <>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          toast(`${s.name} در حال ری‌استارت است…`);
+                        }}
+                        className="inline-flex w-1/2 items-center justify-center gap-1.5 rounded-lg bg-secondary py-1.5 text-xs font-bold hover:bg-accent"
+                      >
+                        <RotateCw className="size-3.5" />
+                        ری‌استارت
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setServerStatus(s.id, "offline");
+                          toast(`${s.name} خاموش شد`);
+                        }}
+                        className="inline-flex w-1/2 items-center justify-center gap-1.5 rounded-lg bg-destructive/15 py-1.5 text-xs font-bold text-destructive hover:bg-destructive hover:text-destructive-foreground"
+                      >
+                        <Power className="size-3.5" />
+                        خاموش
+                      </button>
+                    </>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
+        </Panel>
+      )}
+    </div>
+  );
+}
+
