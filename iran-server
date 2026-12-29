@@ -1,0 +1,35 @@
+iran-server/
+│
+├── public/
+│   │
+│   ├── css/
+│   │   └── style.css
+│   │
+│   ├── js/
+│   │   └── app.js
+│   │
+│   ├── images/
+│   │
+│   └── index.html
+│
+├── database/
+│   └── schema.sql
+│
+├── middleware/
+│   └── auth.js
+│
+├── routes/
+│   ├── auth.js
+│   ├── games.js
+│   ├── orders.js
+│   ├── advertisements.js
+│   ├── payments.js
+│   └── tickets.js
+│
+├── server.js
+│
+├── package.json
+│
+├── .env.example
+│
+└── .gitignore
