@@ -100,14 +100,14 @@ bg: "from-[#351829] to-[#1f101d]",
 border: "bg-[#e1306c]",
 color: "text-[#ff3f81]",
 icon: (
-<svg
-viewBox="0 0 24 24"
-fill="none"
-stroke="currentColor"
-strokeWidth="2"
-strokeLinecap="round"
-strokeLinejoin="round"
-className="size-5 shrink-0"
+<svg  
+viewBox="0 0 24 24"  
+fill="none"  
+stroke="currentColor"  
+strokeWidth="2"  
+strokeLinecap="round"  
+strokeLinejoin="round"  
+className="size-5 shrink-0"  
 >
 <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
 <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
@@ -147,21 +147,21 @@ border: "bg-[#a855f7]",
 color: "text-[#c084fc]",
 icon: (
 <svg viewBox="0 0 24 24" fill="none" className="size-5 shrink-0">
-<rect
-x="3"
-y="3"
-width="18"
-height="18"
-rx="5"
-stroke="currentColor"
-strokeWidth="2"
+<rect  
+x="3"  
+y="3"  
+width="18"  
+height="18"  
+rx="5"  
+stroke="currentColor"  
+strokeWidth="2"  
 />
-<path
-d="M9 17V7h4.2a2.8 2.8 0 0 1 0 5.6H9m3.6 0L15.8 17"
-stroke="currentColor"
-strokeWidth="2"
-strokeLinecap="round"
-strokeLinejoin="round"
+<path  
+d="M9 17V7h4.2a2.8 2.8 0 0 1 0 5.6H9m3.6 0L15.8 17"  
+stroke="currentColor"  
+strokeWidth="2"  
+strokeLinecap="round"  
+strokeLinejoin="round"  
 />
 </svg>
 ),
@@ -192,9 +192,9 @@ return () => clearInterval(id);
 }, []);
 
 return (
-<section
-aria-label="بنر Iran Gaming"
-className="relative overflow-hidden border-b border-white/10 bg-[#070713]"
+<section  
+aria-label="بنر Iran Gaming"  
+className="relative overflow-hidden border-b border-white/10 bg-[#070713]"  
 >
 <div
 aria-hidden
@@ -205,125 +205,125 @@ background:
 }}
 />
 
-  <div className="relative mx-auto max-w-7xl px-4 pt-6 pb-3 sm:px-6 sm:pt-8">
-    <div className="text-center">
-      <h2 className="text-xl font-black tracking-tight text-white sm:text-3xl">
-        {slide.titleBefore}
-        <span className="relative inline-block text-cyan-300">
-          {slide.highlight}
-          <span
-            aria-hidden
-            className="absolute inset-x-0 -bottom-1 h-1 rounded-full bg-gradient-to-l from-cyan-300 via-sky-400 to-violet-500 opacity-90"
-          />
-        </span>
-        {slide.titleAfter}
-      </h2>
-      <p className="mx-auto mt-3 max-w-xl text-xs leading-6 text-slate-200 sm:text-sm">
-        {slide.subtitle}
-      </p>
-    </div>
+<div className="relative mx-auto max-w-7xl px-4 pt-6 pb-3 sm:px-6 sm:pt-8">  
+    <div className="text-center">  
+      <h2 className="text-xl font-black tracking-tight text-white sm:text-3xl">  
+        {slide.titleBefore}  
+        <span className="relative inline-block text-cyan-300">  
+          {slide.highlight}  
+          <span  
+            aria-hidden  
+            className="absolute inset-x-0 -bottom-1 h-1 rounded-full bg-gradient-to-l from-cyan-300 via-sky-400 to-violet-500 opacity-90"  
+          />  
+        </span>  
+        {slide.titleAfter}  
+      </h2>  
+      <p className="mx-auto mt-3 max-w-xl text-xs leading-6 text-slate-200 sm:text-sm">  
+        {slide.subtitle}  
+      </p>  
+    </div>  
 
-    <div className="mt-4 flex items-center justify-between gap-3">
-      <div className="relative grid size-24 shrink-0 place-items-center sm:size-28">
-        <span
-          aria-hidden
-          className="absolute inset-2 rounded-full bg-violet-500/35 blur-2xl"
-        />
-        <span className="relative grid size-16 place-items-center rounded-2xl border-2 border-cyan-300/70 bg-gradient-to-b from-[#2b2266] to-[#171238] shadow-[0_0_24px_rgba(99,102,241,0.55)] sm:size-20">
-          <Bot className="size-9 text-cyan-200 sm:size-11" />
-        </span>
-      </div>
+    <div className="mt-4 flex items-center justify-between gap-3">  
+      <div className="relative grid size-24 shrink-0 place-items-center sm:size-28">  
+        <span  
+          aria-hidden  
+          className="absolute inset-2 rounded-full bg-violet-500/35 blur-2xl"  
+        />  
+        <span className="relative grid size-16 place-items-center rounded-2xl border-2 border-cyan-300/70 bg-gradient-to-b from-[#2b2266] to-[#171238] shadow-[0_0_24px_rgba(99,102,241,0.55)] sm:size-20">  
+          <Bot className="size-9 text-cyan-200 sm:size-11" />  
+        </span>  
+      </div>  
 
-      <Link
-        to={slide.to}
-        className="group relative inline-flex shrink-0 items-center justify-center"
-      >
-        <span
-          className="relative inline-flex items-center gap-2 bg-gradient-to-b from-cyan-300 to-sky-400 px-5 py-3 text-sm font-black text-[#07111f] shadow-[0_4px_0_#1d4ed8,0_10px_24px_rgba(56,189,248,0.35)] transition-transform group-active:translate-y-0.5 sm:px-7 sm:text-base"
-          style={{ clipPath: BUTTON_CLIP }}
-        >
-          <Bot className="size-5 shrink-0" />
-          <span>{slide.cta}</span>
-        </span>
-      </Link>
-    </div>
+      <Link  
+        to={slide.to}  
+        className="group relative inline-flex shrink-0 items-center justify-center"  
+      >  
+        <span  
+          className="relative inline-flex items-center gap-2 bg-gradient-to-b from-cyan-300 to-sky-400 px-5 py-3 text-sm font-black text-[#07111f] shadow-[0_4px_0_#1d4ed8,0_10px_24px_rgba(56,189,248,0.35)] transition-transform group-active:translate-y-0.5 sm:px-7 sm:text-base"  
+          style={{ clipPath: BUTTON_CLIP }}  
+        >  
+          <Bot className="size-5 shrink-0" />  
+          <span>{slide.cta}</span>  
+        </span>  
+      </Link>  
+    </div>  
 
-    <div
-      className="mt-4 flex items-center justify-center gap-1.5"
-      role="tablist"
-      aria-label="اسلایدهای بنر"
-    >
-      {SLIDES.map((s, i) => {
-        const active = i === index;
-        return (
-          <button
-            key={s.id}
-            type="button"
-            role="tab"
-            aria-selected={active}
-            aria-label={`اسلاید ${i + 1}`}
-            onClick={() => setIndex(i)}
-            className={`h-1.5 rounded-full transition-all ${
-              active ? "w-7 bg-cyan-300" : "w-2 bg-white/30 hover:bg-white/50"
-            }`}
-          />
-        );
-      })}
-    </div>
-  </div>
+    <div  
+      className="mt-4 flex items-center justify-center gap-1.5"  
+      role="tablist"  
+      aria-label="اسلایدهای بنر"  
+    >  
+      {SLIDES.map((s, i) => {  
+        const active = i === index;  
+        return (  
+          <button  
+            key={s.id}  
+            type="button"  
+            role="tab"  
+            aria-selected={active}  
+            aria-label={`اسلاید ${i + 1}`}  
+            onClick={() => setIndex(i)}  
+            className={`h-1.5 rounded-full transition-all ${  
+              active ? "w-7 bg-cyan-300" : "w-2 bg-white/30 hover:bg-white/50"  
+            }`}  
+          />  
+        );  
+      })}  
+    </div>  
+  </div>  
 
-  {/* نوار ۶ دکمه‌ی شبکه‌های اجتماعی */}
-  <div className="relative mx-auto max-w-7xl px-2 sm:px-4">
-    <div
-      className="grid grid-cols-3 gap-1.5 sm:grid-cols-6 sm:gap-2"
-      dir="rtl"
-    >
-      {SOCIALS.map((social) => {
-        const className = `group relative flex items-center justify-center gap-1.5 overflow-hidden bg-gradient-to-b ${social.bg} px-2 py-2.5 text-xs font-bold text-white transition-transform hover:brightness-110 sm:py-3 sm:text-sm`;
-        const content = (
-          <>
-            <span className={social.color}>{social.icon}</span>
-            <span className="truncate">{social.name}</span>
-            <span
-              aria-hidden
-              className={`absolute inset-x-0 bottom-0 h-[3px] ${social.border}`}
-            />
-          </>
-        );
+  {/* نوار ۶ دکمه‌ی شبکه‌های اجتماعی */}  
+  <div className="relative mx-auto max-w-7xl px-2 sm:px-4">  
+    <div  
+      className="grid grid-cols-3 gap-1.5 sm:grid-cols-6 sm:gap-2"  
+      dir="rtl"  
+    >  
+      {SOCIALS.map((social) => {  
+        const className = `group relative flex items-center justify-center gap-1.5 overflow-hidden bg-gradient-to-b ${social.bg} px-2 py-2.5 text-xs font-bold text-white transition-transform hover:brightness-110 sm:py-3 sm:text-sm`;  
+        const content = (  
+          <>  
+            <span className={social.color}>{social.icon}</span>  
+            <span className="truncate">{social.name}</span>  
+            <span  
+              aria-hidden  
+              className={`absolute inset-x-0 bottom-0 h-[3px] ${social.border}`}  
+            />  
+          </>  
+        );  
 
-        if (!social.href) {
-          return (
-            <button
-              key={social.name}
-              type="button"
-              dir="ltr"
-              onClick={() =>
-                alert(`لینک ${social.name} به‌زودی اضافه می‌شود.`)
-              }
-              className={className}
-              style={{ clipPath: SOCIAL_CLIP }}
-            >
-              {content}
-            </button>
-          );
-        }
+        if (!social.href) {  
+          return (  
+            <button  
+              key={social.name}  
+              type="button"  
+              dir="ltr"  
+              onClick={() =>  
+                alert(`لینک ${social.name} به‌زودی اضافه می‌شود.`)  
+              }  
+              className={className}  
+              style={{ clipPath: SOCIAL_CLIP }}  
+            >  
+              {content}  
+            </button>  
+          );  
+        }  
 
-        return (
-          <a
-            key={social.name}
-            href={social.href}
-            target="_blank"
-            rel="noreferrer"
-            dir="ltr"
-            className={className}
-            style={{ clipPath: SOCIAL_CLIP }}
-          >
-            {content}
-          </a>
-        );
-      })}
-    </div>
-  </div>
+        return (  
+          <a  
+            key={social.name}  
+            href={social.href}  
+            target="_blank"  
+            rel="noreferrer"  
+            dir="ltr"  
+            className={className}  
+            style={{ clipPath: SOCIAL_CLIP }}  
+          >  
+            {content}  
+          </a>  
+        );  
+      })}  
+    </div>  
+  </div>  
 </section>
 
 );
@@ -414,77 +414,87 @@ Iran Gaming
 </div>
 </header>
 
-      {showTopBanner && <TopBanner />}
+{showTopBanner && <TopBanner />}  
 
-      <main className="mx-auto max-w-7xl px-4 py-6 pb-28 lg:pb-6">
-        <Outlet />
-      </main>
+      <main className="mx-auto max-w-7xl px-4 py-6 pb-28 lg:pb-6">  
+        <Outlet />  
+      </main>  
 
-      {/* منوی پایین صفحه — فقط برای گوشی و تبلت */}
-      {!pathname.startsWith("/market") && (
-        <nav
-          aria-label="منوی پایین"
-          dir="rtl"
-          className="fixed inset-x-0 bottom-0 z-40 pb-[env(safe-area-inset-bottom)] lg:hidden"
-        >
-          <div className="relative border-t border-white/15 bg-gradient-to-b from-[#1c1824] to-[#120f18] px-1 pt-1.5 pb-2 shadow-[0_-8px_30px_rgba(0,0,0,0.45)]">
-            <div className="grid grid-cols-5 items-end gap-0.5">
-              {/* ۱. راست‌ترین: پروفایل (باز کردن پنجره ورود/ثبت‌نام) */}
-              <ProfileBottomButton />
+      {/* منوی پایین صفحه — فقط برای گوشی و تبلت */}  
+      <nav  
+        aria-label="منوی پایین"  
+        dir="rtl"  
+        className="fixed inset-x-0 bottom-0 z-40 pb-[env(safe-area-inset-bottom)] lg:hidden"  
+      >  
+        <div className="relative border-t border-white/15 bg-gradient-to-b from-[#1c1824] to-[#120f18] px-1 pt-1.5 pb-2 shadow-[0_-8px_30px_rgba(0,0,0,0.45)]">  
+          <div className="grid grid-cols-5 items-end gap-0.5">  
+            {/* ۱. راست‌ترین: پروفایل (باز کردن پنجره ورود/ثبت‌نام) */}  
+            <ProfileBottomButton />  
 
-              {/* ۲. سرورهای من */}
-              <Link to="/my-servers" className={navBtnBase}>
-                <Server className="size-6 stroke-[1.75]" />
-                <span className="truncate">سرورهای من</span>
-              </Link>
+            {/* ۲. سرورهای من */}  
+            <button  
+              type="button"  
+              onClick={() => alert("صفحه سرورهای من به‌زودی اضافه می‌شود.")}  
+              className={navBtnBase}  
+            >  
+              <Server className="size-6 stroke-[1.75]" />  
+              <span className="truncate">سرورهای من</span>  
+            </button>  
 
-              {/* ۳. وسط (برجسته): استیم مارکت */}
-              <Link
-                to="/market"
-                className="group relative -mt-8 flex flex-col items-center gap-1 pb-1"
-              >
-                <span
-                  aria-hidden
-                  className="absolute -top-1 h-[66px] w-[66px] bg-[#120f18]"
-                  style={{ clipPath: OCTAGON }}
-                />
-                <span
-                  className={`relative grid h-[58px] w-[58px] place-items-center bg-gradient-to-br from-cyan-300 via-sky-400 to-violet-600 p-[2.5px] transition-transform group-active:scale-95 ${
-                    isMarket
-                      ? "shadow-[0_0_24px_rgba(56,189,248,0.65)]"
-                      : "shadow-[0_0_16px_rgba(56,189,248,0.35)]"
-                  }`}
-                  style={{ clipPath: OCTAGON }}
-                >
-                  <span
-                    className="grid h-full w-full place-items-center bg-gradient-to-b from-[#231942] to-[#3b2280]"
-                    style={{ clipPath: OCTAGON }}
-                  >
-                    <Store className="size-7 text-cyan-200" />
-                  </span>
-                </span>
-                <span className="whitespace-nowrap text-[11px] font-bold text-white">
-                  استیم مارکت
-                </span>
-              </Link>
+            {/* ۳. وسط (برجسته): استیم مارکت */}  
+            <Link  
+              to="/market"  
+              className="group relative -mt-8 flex flex-col items-center gap-1 pb-1"  
+            >  
+              <span  
+                aria-hidden  
+                className="absolute -top-1 h-[66px] w-[66px] bg-[#120f18]"  
+                style={{ clipPath: OCTAGON }}  
+              />  
+              <span  
+                className={`relative grid h-[58px] w-[58px] place-items-center bg-gradient-to-br from-cyan-300 via-sky-400 to-violet-600 p-[2.5px] transition-transform group-active:scale-95 ${  
+                  isMarket  
+                    ? "shadow-[0_0_24px_rgba(56,189,248,0.65)]"  
+                    : "shadow-[0_0_16px_rgba(56,189,248,0.35)]"  
+                }`}  
+                style={{ clipPath: OCTAGON }}  
+              >  
+                <span  
+                  className="grid h-full w-full place-items-center bg-gradient-to-b from-[#231942] to-[#3b2280]"  
+                  style={{ clipPath: OCTAGON }}  
+                >  
+                  <Store className="size-7 text-cyan-200" />  
+                </span>  
+              </span>  
+              <span className="whitespace-nowrap text-[11px] font-bold text-white">  
+                استیم مارکت  
+              </span>  
+            </Link>  
 
-              {/* ۴. اشتراک VIP */}
-              <Link to="/vip" className={navBtnBase}>
-                <Crown className="size-6 stroke-[1.75]" />
-                <span className="truncate">اشتراک VIP</span>
-              </Link>
+            {/* ۴. اشتراک VIP */}  
+            <button  
+              type="button"  
+              onClick={() => alert("صفحه اشتراک VIP به‌زودی اضافه می‌شود.")}  
+              className={navBtnBase}  
+            >  
+              <Crown className="size-6 stroke-[1.75]" />  
+              <span className="truncate">اشتراک VIP</span>  
+            </button>  
 
-              {/* ۵. چپ‌ترین: سرور ها */}
-              <Link to="/servers" className={navBtnBase}>
-                <ServerCog className="size-6 stroke-[1.75]" />
-                <span className="truncate">سرور ها</span>
-              </Link>
-            </div>
-          </div>
-        </nav>
-      )}
-    </MarketProvider>
-  </AuthProvider>
+            {/* ۵. چپ‌ترین: سرور ها */}  
+            <button  
+              type="button"  
+              onClick={() => alert("صفحه سرور ها به‌زودی اضافه می‌شود.")}  
+              className={navBtnBase}  
+            >  
+              <ServerCog className="size-6 stroke-[1.75]" />  
+              <span className="truncate">سرور ها</span>  
+            </button>  
+          </div>  
+        </div>  
+      </nav>  
+    </MarketProvider>  
+  </AuthProvider>  
 </QueryClientProvider>
 
 );
