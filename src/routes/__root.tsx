@@ -8,13 +8,23 @@ import {
   useRouterState,
 } from "@tanstack/react-router";
 import {
+  Activity,
   Bot,
+  BookOpen,
   Crown,
+  Gamepad2,
+  Home,
   LogIn,
+  Menu,
   Server,
   ServerCog,
+  Settings,
+  ShoppingCart,
+  Sparkles,
   Store,
   User,
+  Users,
+  X,
 } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
 
@@ -25,318 +35,115 @@ import { MarketProvider } from "../components/market-store";
 const OCTAGON =
   "polygon(30% 0%, 70% 0%, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0% 70%, 0% 30%)";
 
+const HEX_LOGO =
+  "polygon(25% 4%, 75% 4%, 100% 50%, 75% 96%, 25% 96%, 0% 50%)";
+
 const BUTTON_CLIP =
   "polygon(14px 0%, 100% 0%, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0% 100%, 0% 14px)";
 
 const SOCIAL_CLIP = "polygon(4% 0%, 96% 0%, 100% 100%, 0% 100%)";
 
-type Slide = {
-  id: string;
-  titleBefore: string;
-  highlight: string;
-  titleAfter: string;
-  subtitle: string;
-  cta: string;
-  to: "/market" | "/guide" | "/servers";
-};
-
-const SLIDES: Slide[] = [
+const SLIDES = [
   {
     id: "ai",
     titleBefore: "سؤالی داری؟ از ",
     highlight: "IranAI",
     titleAfter: " بپرس!",
     subtitle:
-      "درباره CS2، سرورها و بازار استیم بپرس و برای حل مشکلت قدم‌به‌قدم راهنمایی بگیر.",
+      "درباره CS2، سرورها و بازار استیم بپرس و قدم‌به‌قدم راهنمایی بگیر.",
     cta: "گفتگو با IranAI",
-    to: "/guide",
+    to: "/guide" as const,
   },
   {
     id: "market",
     titleBefore: "خرید سریع در ",
     highlight: "استیم مارکت",
     titleAfter: "",
-    subtitle:
-      "اسکین‌های CS2 با تحویل آنی، فیلتر سایش و قیمت لحظه‌ای به تومان.",
+    subtitle: "اسکین‌های CS2 با تحویل آنی، فیلتر سایش و قیمت به تومان.",
     cta: "ورود به مارکت",
-    to: "/market",
+    to: "/market" as const,
   },
   {
     id: "servers",
     titleBefore: "مدیریت و بازی در ",
     highlight: "سرورها",
     titleAfter: "",
-    subtitle:
-      "پینگ پایین، تنظیمات آماده و پشتیبانی سریع برای تیم و پلیرهای ایرانی.",
+    subtitle: "پینگ پایین، تنظیمات آماده و پشتیبانی سریع برای تیم‌ها.",
     cta: "مشاهده سرورها",
-    to: "/servers",
+    to: "/servers" as const,
   },
 ];
 
-// فعلاً همه‌ی لینک‌ها خالی هستند؛ هر زمان خواستی آدرس را در href بگذار
-const SOCIALS: {
-  name: string;
-  href: string;
-  bg: string;
-  border: string;
-  color: string;
-  icon: ReactNode;
-}[] = [
-  {
-    name: "Discord",
-    href: "",
-    bg: "from-[#221f3a] to-[#171429]",
-    border: "bg-[#6b76ff]",
-    color: "text-[#808aff]",
-    icon: (
-      <svg viewBox="0 0 24 24" fill="currentColor" className="size-5 shrink-0">
-        <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z" />
-      </svg>
-    ),
-  },
-  {
-    name: "Instagram",
-    href: "",
-    bg: "from-[#351829] to-[#1f101d]",
-    border: "bg-[#e1306c]",
-    color: "text-[#ff3f81]",
-    icon: (
-      <svg
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        className="size-5 shrink-0"
-      >
-        <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
-        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-        <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
-      </svg>
-    ),
-  },
-  {
-    name: "Telegram",
-    href: "",
-    bg: "from-[#122638] to-[#0f1726]",
-    border: "bg-[#2aa8e0]",
-    color: "text-[#38bdf8]",
-    icon: (
-      <svg viewBox="0 0 24 24" fill="currentColor" className="size-5 shrink-0">
-        <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z" />
-      </svg>
-    ),
-  },
-  {
-    name: "YouTube",
-    href: "",
-    bg: "from-[#3a161b] to-[#210d11]",
-    border: "bg-[#ff2b2b]",
-    color: "text-[#ff4747]",
-    icon: (
-      <svg viewBox="0 0 24 24" fill="currentColor" className="size-5 shrink-0">
-        <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
-      </svg>
-    ),
-  },
-  {
-    name: "Rubika",
-    href: "",
-    bg: "from-[#2d1a3d] to-[#1a1026]",
-    border: "bg-[#a855f7]",
-    color: "text-[#c084fc]",
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" className="size-5 shrink-0">
-        <rect
-          x="3"
-          y="3"
-          width="18"
-          height="18"
-          rx="5"
-          stroke="currentColor"
-          strokeWidth="2"
-        />
-        <path
-          d="M9 17V7h4.2a2.8 2.8 0 0 1 0 5.6H9m3.6 0L15.8 17"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-      </svg>
-    ),
-  },
-  {
-    name: "Aparat",
-    href: "",
-    bg: "from-[#3b1526] to-[#200d17]",
-    border: "bg-[#ed145b]",
-    color: "text-[#ff3f7f]",
-    icon: (
-      <svg viewBox="0 0 24 24" fill="currentColor" className="size-5 shrink-0">
-        <path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-3.2 5.4a2.2 2.2 0 1 1 0 4.4 2.2 2.2 0 0 1 0-4.4zm0 6.2a2.2 2.2 0 1 1 0 4.4 2.2 2.2 0 0 1 0-4.4zm6.4 0a2.2 2.2 0 1 1 0 4.4 2.2 2.2 0 0 1 0-4.4zm0-6.2a2.2 2.2 0 1 1 0 4.4 2.2 2.2 0 0 1 0-4.4z" />
-      </svg>
-    ),
-  },
+// لینک‌های خودت را هر زمان خواستی داخل href بگذار
+const SOCIALS = [
+  { name: "Discord", href: "", border: "bg-[#6b76ff]", text: "text-[#8e96ff]" },
+  { name: "Instagram", href: "", border: "bg-[#e1306c]", text: "text-[#ff6b9d]" },
+  { name: "Telegram", href: "", border: "bg-[#29a9eb]", text: "text-[#58c4fb]" },
+  { name: "YouTube", href: "", border: "bg-[#ff2b2b]", text: "text-[#ff6666]" },
+  { name: "Rubika", href: "", border: "bg-[#00c48c]", text: "text-[#3ce0b0]" },
+  { name: "Aparat", href: "", border: "bg-[#ed145b]", text: "text-[#ff5c8d]" },
 ];
 
-function TopBanner() {
-  const [index, setIndex] = useState(0);
-  const slide = SLIDES[index] ?? SLIDES[0]!;
+const HEADER_STATS = [
+  { label: "آنلاین", value: "549", icon: Activity, color: "text-emerald-300 bg-emerald-500/15 border-emerald-400/30" },
+  { label: "بازیکن", value: "854", icon: Gamepad2, color: "text-sky-300 bg-sky-500/15 border-sky-400/30" },
+  { label: "سرور", value: "375", icon: Server, color: "text-violet-300 bg-violet-500/15 border-violet-400/30" },
+  { label: "اعضا", value: "104,963", icon: Users, color: "text-zinc-200 bg-white/10 border-white/20" },
+  { label: "وی‌آی‌پی", value: "979", icon: Crown, color: "text-amber-300 bg-amber-500/15 border-amber-400/30" },
+];
 
-  useEffect(() => {
-    const id = setInterval(() => {
-      setIndex((i) => (i + 1) % SLIDES.length);
-    }, 6000);
-    return () => clearInterval(id);
-  }, []);
-
-  return (
-    <section
-      aria-label="بنر Iran Gaming"
-      className="relative overflow-hidden border-b border-white/10 bg-[#070713]"
-    >
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0"
-        style={{
-          background:
-            "radial-gradient(circle at 28% 22%, rgba(99, 60, 255, 0.36), transparent 55%), radial-gradient(circle at 75% 75%, rgba(56, 189, 248, 0.22), transparent 52%)",
-        }}
-      />
-
-      <div className="relative mx-auto max-w-7xl px-4 pt-6 pb-3 sm:px-6 sm:pt-8">
-        <div className="text-center">
-          <h2 className="text-xl font-black tracking-tight text-white sm:text-3xl">
-            {slide.titleBefore}
-            <span className="relative inline-block text-cyan-300">
-              {slide.highlight}
-              <span
-                aria-hidden
-                className="absolute inset-x-0 -bottom-1 h-1 rounded-full bg-gradient-to-l from-cyan-300 via-sky-400 to-violet-500 opacity-90"
-              />
-            </span>
-            {slide.titleAfter}
-          </h2>
-          <p className="mx-auto mt-3 max-w-xl text-xs leading-6 text-slate-200 sm:text-sm">
-            {slide.subtitle}
-          </p>
-        </div>
-
-        <div className="mt-4 flex items-center justify-between gap-3">
-          <div className="relative grid size-24 shrink-0 place-items-center sm:size-28">
-            <span
-              aria-hidden
-              className="absolute inset-2 rounded-full bg-violet-500/35 blur-2xl"
-            />
-            <span className="relative grid size-16 place-items-center rounded-2xl border-2 border-cyan-300/70 bg-gradient-to-b from-[#2b2266] to-[#171238] shadow-[0_0_24px_rgba(99,102,241,0.55)] sm:size-20">
-              <Bot className="size-9 text-cyan-200 sm:size-11" />
-            </span>
-          </div>
-
-          <Link
-            to={slide.to}
-            className="group relative inline-flex shrink-0 items-center justify-center"
-          >
-            <span
-              className="relative inline-flex items-center gap-2 bg-gradient-to-b from-cyan-300 to-sky-400 px-5 py-3 text-sm font-black text-[#07111f] shadow-[0_4px_0_#1d4ed8,0_10px_24px_rgba(56,189,248,0.35)] transition-transform group-active:translate-y-0.5 sm:px-7 sm:text-base"
-              style={{ clipPath: BUTTON_CLIP }}
-            >
-              <Bot className="size-5 shrink-0" />
-              <span>{slide.cta}</span>
-            </span>
-          </Link>
-        </div>
-
-        <div
-          className="mt-4 flex items-center justify-center gap-1.5"
-          role="tablist"
-          aria-label="اسلایدهای بنر"
-        >
-          {SLIDES.map((s, i) => {
-            const active = i === index;
-            return (
-              <button
-                key={s.id}
-                type="button"
-                role="tab"
-                aria-selected={active}
-                aria-label={`اسلاید ${i + 1}`}
-                onClick={() => setIndex(i)}
-                className={`h-1.5 rounded-full transition-all ${
-                  active ? "w-7 bg-cyan-300" : "w-2 bg-white/30 hover:bg-white/50"
-                }`}
-              />
-            );
-          })}
-        </div>
-      </div>
-
-      {/* نوار ۶ دکمه‌ی شبکه‌های اجتماعی */}
-      <div className="relative mx-auto max-w-7xl px-2 sm:px-4">
-        <div
-          className="grid grid-cols-3 gap-1.5 sm:grid-cols-6 sm:gap-2"
-          dir="rtl"
-        >
-          {SOCIALS.map((social) => {
-            const className = `group relative flex items-center justify-center gap-1.5 overflow-hidden bg-gradient-to-b ${social.bg} px-2 py-2.5 text-xs font-bold text-white transition-transform hover:brightness-110 sm:py-3 sm:text-sm`;
-            const content = (
-              <>
-                <span className={social.color}>{social.icon}</span>
-                <span className="truncate">{social.name}</span>
-                <span
-                  aria-hidden
-                  className={`absolute inset-x-0 bottom-0 h-[3px] ${social.border}`}
-                />
-              </>
-            );
-
-            if (!social.href) {
-              return (
-                <button
-                  key={social.name}
-                  type="button"
-                  dir="ltr"
-                  onClick={() =>
-                    alert(`لینک ${social.name} به‌زودی اضافه می‌شود.`)
-                  }
-                  className={className}
-                  style={{ clipPath: SOCIAL_CLIP }}
-                >
-                  {content}
-                </button>
-              );
-            }
-
-            return (
-              <a
-                key={social.name}
-                href={social.href}
-                target="_blank"
-                rel="noreferrer"
-                dir="ltr"
-                className={className}
-                style={{ clipPath: SOCIAL_CLIP }}
-              >
-                {content}
-              </a>
-            );
-          })}
-        </div>
-      </div>
-    </section>
-  );
-}
+const QUICK_LINKS = [
+  { label: "صفحه اصلی", to: "/" as const, icon: Home, accent: "text-cyan-300" },
+  { label: "فروشگاه استیم", to: "/market" as const, icon: Store, accent: "text-violet-300" },
+  { label: "خرید سرور", to: "/servers" as const, icon: ShoppingCart, accent: "text-sky-300" },
+  { label: "اشتراک VIP", to: "/vip" as const, icon: Crown, accent: "text-amber-300" },
+  { label: "سرورهای من", to: "/my-servers" as const, icon: ServerCog, accent: "text-emerald-300" },
+  { label: "راهنما", to: "/guide" as const, icon: BookOpen, accent: "text-fuchsia-300" },
+];
 
 const navBtnBase =
-  "flex flex-col items-center justify-center gap-1 rounded-xl px-1 py-2 text-[11px] transition-colors";
+  "flex flex-col items-center justify-center gap-1 rounded-xl py-1.5 text-[10px] font-medium transition-colors";
+const navBtnActive = "text-cyan-300 font-bold";
+const navBtnIdle = "text-white/65 hover:text-white";
 
-const navBtnActive =
-  "bg-[#171222] text-white [&_svg]:text-violet-400 font-bold";
+export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
+  head: () => ({
+    meta: [
+      { charSet: "utf-8" },
+      { name: "viewport", content: "width=device-width, initial-scale=1" },
+      { title: "Iran Gaming | مارکت اسکین CS2 و پنل سرور" },
+    ],
+    links: [
+      { rel: "stylesheet", href: appCss },
+      { rel: "preconnect", href: "https://fonts.googleapis.com" },
+      {
+        rel: "preconnect",
+        href: "https://fonts.gstatic.com",
+        crossOrigin: "anonymous",
+      },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Lalezar&family=Vazirmatn:wght@400;500;700;800;900&display=swap",
+      },
+    ],
+  }),
+  shellComponent: RootShell,
+  component: RootComponent,
+});
 
-const navBtnIdle =
-  "text-slate-400 active:bg-[#171222] active:text-white active:[&_svg]:text-violet-400";
+function RootShell({ children }: { children: ReactNode }) {
+  return (
+    <html lang="fa" dir="rtl" className="dark">
+      <head>
+        <HeadContent />
+      </head>
+      <body className="min-h-screen bg-[#0c0a14] font-[Vazirmatn,sans-serif] text-white antialiased">
+        {children}
+        <Scripts />
+      </body>
+    </html>
+  );
+}
 
 function HeaderLoginButton() {
   const { openAuth } = useAuthModal();
@@ -344,9 +151,9 @@ function HeaderLoginButton() {
     <button
       type="button"
       onClick={openAuth}
-      className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-l from-violet-600 to-fuchsia-600 px-3.5 py-2 text-xs font-bold text-white shadow-[0_4px_16px_rgba(139,92,246,0.35)] transition hover:brightness-110 active:scale-95 sm:text-sm"
+      className="flex shrink-0 items-center gap-1.5 rounded-xl border border-violet-300/35 bg-gradient-to-l from-violet-600 to-fuchsia-600 px-3 py-2 text-xs font-bold text-white shadow-[0_0_18px_rgba(139,92,246,0.45)] transition active:scale-95"
     >
-      <LogIn className="size-4 shrink-0" />
+      <LogIn className="size-4" />
       <span>ورود / ثبت‌نام</span>
     </button>
   );
@@ -366,113 +173,303 @@ function ProfileBottomButton() {
   );
 }
 
-export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
-  head: () => ({
-    meta: [
-      { charSet: "utf-8" },
-      { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Iran Gaming | مارکت اسکین و پنل مدیریت" },
-      {
-        name: "description",
-        content: "مارکت اسکین CS2، راهنمای خرید و ترید، و پنل مدیریت Iran Gaming",
-      },
-    ],
-    links: [
-      { rel: "stylesheet", href: appCss },
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      {
-        rel: "preconnect",
-        href: "https://fonts.gstatic.com",
-        crossOrigin: "anonymous",
-      },
-      {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Lalezar&family=Vazirmatn:wght@400;500;700;900&display=swap",
-      },
-    ],
-  }),
-  shellComponent: RootShell,
-  component: RootComponent,
-});
+function TopBanner() {
+  const [active, setActive] = useState(0);
+  const slide = SLIDES[active] ?? SLIDES[0]!;
 
-function RootShell({ children }: { children: ReactNode }) {
+  useEffect(() => {
+    const id = setInterval(() => {
+      setActive((prev) => (prev + 1) % SLIDES.length);
+    }, 5500);
+    return () => clearInterval(id);
+  }, []);
+
   return (
-    <html lang="fa" dir="rtl" className="dark">
-      <head>
-        <HeadContent />
-      </head>
-      <body className="min-h-screen bg-background text-foreground">
-        {children}
-        <Scripts />
-      </body>
-    </html>
+    <div className="mx-auto max-w-7xl space-y-2.5 px-3 pt-3">
+      <div className="relative overflow-hidden rounded-2xl border border-cyan-400/20 bg-gradient-to-l from-[#1a1333] via-[#131026] to-[#0f1c2e] p-4 shadow-[0_12px_40px_rgba(0,0,0,0.35)]">
+        <div className="relative z-10 flex items-center justify-between gap-3">
+          <div className="min-w-0 flex-1 space-y-1.5">
+            <h2 className="text-base font-black text-white sm:text-lg">
+              {slide.titleBefore}
+              <span className="bg-gradient-to-l from-cyan-300 to-violet-400 bg-clip-text text-transparent">
+                {slide.highlight}
+              </span>
+              {slide.titleAfter}
+            </h2>
+            <p className="line-clamp-2 text-[11px] leading-5 text-white/70 sm:text-xs">
+              {slide.subtitle}
+            </p>
+            <div className="pt-1">
+              <Link
+                to={slide.to}
+                className="inline-flex items-center gap-1.5 bg-gradient-to-l from-cyan-400 to-sky-500 px-4 py-1.5 text-xs font-extrabold text-[#0b1220] transition active:scale-95"
+                style={{ clipPath: BUTTON_CLIP }}
+              >
+                <Sparkles className="size-3.5" />
+                <span>{slide.cta}</span>
+              </Link>
+            </div>
+          </div>
+
+          <div
+            aria-hidden
+            className="grid size-14 shrink-0 place-items-center bg-gradient-to-br from-cyan-400/25 to-violet-500/35 p-[1.5px]"
+            style={{ clipPath: OCTAGON }}
+          >
+            <div
+              className="grid size-full place-items-center bg-[#120e21]"
+              style={{ clipPath: OCTAGON }}
+            >
+              <Bot className="size-7 text-cyan-300" />
+            </div>
+          </div>
+        </div>
+
+        <div className="relative z-10 mt-3 flex items-center justify-center gap-1.5">
+          {SLIDES.map((s, idx) => (
+            <button
+              key={s.id}
+              type="button"
+              aria-label={`اسلاید ${idx + 1}`}
+              onClick={() => setActive(idx)}
+              className={`h-1.5 rounded-full transition-all ${
+                idx === active ? "w-5 bg-cyan-300" : "w-1.5 bg-white/30"
+              }`}
+            />
+          ))}
+        </div>
+      </div>
+
+      <div className="grid grid-cols-3 gap-1.5 lg:grid-cols-6">
+        {SOCIALS.map((social) => {
+          const content = (
+            <>
+              <span className={`truncate text-[11px] font-bold ${social.text}`}>
+                {social.name}
+              </span>
+              <span
+                aria-hidden
+                className={`absolute inset-x-0 bottom-0 h-[2.5px] ${social.border}`}
+              />
+            </>
+          );
+
+          const className =
+            "relative flex h-9 items-center justify-center overflow-hidden bg-gradient-to-b from-[#1e1930] to-[#141022] px-2 transition hover:brightness-110";
+
+          return social.href ? (
+            <a
+              key={social.name}
+              href={social.href}
+              target="_blank"
+              rel="noreferrer"
+              className={className}
+              style={{ clipPath: SOCIAL_CLIP }}
+            >
+              {content}
+            </a>
+          ) : (
+            <span
+              key={social.name}
+              className={`${className} opacity-75`}
+              style={{ clipPath: SOCIAL_CLIP }}
+            >
+              {content}
+            </span>
+          );
+        })}
+      </div>
+    </div>
   );
 }
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const [menuOpen, setMenuOpen] = useState(false);
 
+  const isHome = pathname === "/";
   const isMarket = pathname.startsWith("/market");
   const isMyServers = pathname.startsWith("/my-servers");
   const isVip = pathname.startsWith("/vip");
   const isServers = pathname === "/servers" || pathname.startsWith("/servers/");
   const showTopBanner = !pathname.startsWith("/profile");
 
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [pathname]);
+
   return (
     <QueryClientProvider client={queryClient}>
       <AuthProvider>
         <MarketProvider>
-          <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur">
-            <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3">
-              <Link to="/market" className="text-lg font-bold text-primary">
-                Iran Gaming
-              </Link>
-
-              <nav className="hidden items-center gap-5 text-sm lg:flex">
-                <Link
-                  to="/market"
-                  className={isMarket ? "font-bold text-primary" : "hover:text-primary"}
-                >
-                  استیم مارکت
-                </Link>
-                <Link
-                  to="/servers"
-                  className={isServers ? "font-bold text-primary" : "hover:text-primary"}
-                >
-                  سرور ها
-                </Link>
-                <Link
-                  to="/my-servers"
-                  className={isMyServers ? "font-bold text-primary" : "hover:text-primary"}
-                >
-                  سرورهای من
-                </Link>
-                <Link
-                  to="/vip"
-                  className={isVip ? "font-bold text-primary" : "hover:text-primary"}
-                >
-                  اشتراک VIP
-                </Link>
-                <Link to="/guide" className="hover:text-primary">
-                  آموزش
-                </Link>
-                <Link to="/admin" className="hover:text-primary">
-                  مدیریت
-                </Link>
-              </nav>
-
-              <HeaderLoginButton />
-            </div>
-          </header>
-
           {showTopBanner && <TopBanner />}
 
-          <main className="mx-auto max-w-7xl px-4 py-6 pb-28 lg:pb-6">
+          {/* هدر قاب‌دار مطابق عکس و ویدیو */}
+          <div className="mx-auto max-w-7xl px-3 pt-2.5">
+            {/* نوار معامله‌ی زنده (نمونه) */}
+            <div className="mb-2 flex items-center justify-between gap-2 rounded-xl border border-white/10 bg-[#141022]/90 px-3 py-1.5 text-[11px]">
+              <div className="min-w-0 truncate">
+                <span className="font-bold text-white">AWP | Safari Mesh</span>
+                <span className="mr-2 text-white/45">۵ دقیقه پیش</span>
+              </div>
+              <div className="shrink-0 text-left">
+                <span className="ml-1.5 text-emerald-300">خرید</span>
+                <span className="font-bold text-white">۴۹,۰۰۰ ت</span>
+              </div>
+            </div>
+
+            <header className="overflow-hidden rounded-2xl border border-cyan-400/25 bg-gradient-to-b from-[#17122b] to-[#110d20] shadow-[0_10px_30px_rgba(0,0,0,0.4)]">
+              <div className="flex items-center justify-between gap-3 px-3 py-2.5">
+                {/* راست: دکمه‌ی منو + لوگوی دور خط نارنجی (همیشه برمی‌گرداند به /) */}
+                <div className="flex items-center gap-2.5">
+                  <button
+                    type="button"
+                    aria-label="باز کردن منو"
+                    onClick={() => setMenuOpen((v) => !v)}
+                    className="grid size-10 place-items-center rounded-xl border border-violet-300/30 bg-gradient-to-b from-violet-600 to-indigo-700 text-white shadow-[0_0_16px_rgba(124,58,237,0.4)] transition active:scale-95"
+                  >
+                    {menuOpen ? <X className="size-5" /> : <Menu className="size-5" />}
+                  </button>
+
+                  <Link
+                    to="/"
+                    aria-label="بازگشت به صفحه اصلی Iran Gaming"
+                    className="group flex items-center gap-2 transition active:scale-95"
+                  >
+                    <span
+                      className={`grid size-10 place-items-center bg-gradient-to-br from-cyan-300 via-violet-500 to-fuchsia-500 p-[2px] ${
+                        isHome
+                          ? "shadow-[0_0_22px_rgba(139,92,246,0.75)]"
+                          : "shadow-[0_0_14px_rgba(56,189,248,0.4)]"
+                      }`}
+                      style={{ clipPath: HEX_LOGO }}
+                    >
+                      <span
+                        className="grid size-full place-items-center bg-[#120d22] text-xs font-black tracking-tight text-white"
+                        style={{ clipPath: HEX_LOGO }}
+                      >
+                        IG
+                      </span>
+                    </span>
+                    <span className="hidden text-sm font-black tracking-wide text-white sm:inline">
+                      Iran Gaming
+                    </span>
+                  </Link>
+                </div>
+
+                {/* منوی دسکتاپ */}
+                <nav className="hidden items-center gap-5 text-xs font-bold lg:flex">
+                  <Link to="/" className={isHome ? "text-cyan-300" : "text-white/75 hover:text-white"}>
+                    خانه
+                  </Link>
+                  <Link to="/market" className={isMarket ? "text-cyan-300" : "text-white/75 hover:text-white"}>
+                    استیم مارکت
+                  </Link>
+                  <Link to="/servers" className={isServers ? "text-cyan-300" : "text-white/75 hover:text-white"}>
+                    سرور ها
+                  </Link>
+                  <Link to="/my-servers" className={isMyServers ? "text-cyan-300" : "text-white/75 hover:text-white"}>
+                    سرورهای من
+                  </Link>
+                  <Link to="/vip" className={isVip ? "text-cyan-300" : "text-white/75 hover:text-white"}>
+                    اشتراک VIP
+                  </Link>
+                  <Link to="/guide" className="text-white/75 hover:text-white">
+                    آموزش
+                  </Link>
+                  <Link to="/admin" className="text-white/75 hover:text-white">
+                    مدیریت
+                  </Link>
+                </nav>
+
+                {/* چپ: دکمه‌ی ورود / ثبت‌نام */}
+                <HeaderLoginButton />
+              </div>
+
+              {/* نوار ۵ آمار */}
+              <div className="grid grid-cols-5 gap-1 border-t border-white/10 bg-black/25 px-2 py-2">
+                {HEADER_STATS.map((stat) => {
+                  const Icon = stat.icon;
+                  return (
+                    <div
+                      key={stat.label}
+                      className="flex items-center justify-center gap-1 rounded-lg px-0.5 py-0.5"
+                    >
+                      <span
+                        className={`hidden size-6 shrink-0 place-items-center rounded-md border sm:grid ${stat.color}`}
+                      >
+                        <Icon className="size-3.5" />
+                      </span>
+                      <div className="min-w-0 text-center sm:text-right">
+                        <p className="truncate text-[9px] text-white/55">{stat.label}</p>
+                        <p className="truncate text-[10px] font-black text-white sm:text-[11px]">
+                          {stat.value}
+                        </p>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+
+              {/* منوی بازشو با دکمه‌ی همبرگری */}
+              {menuOpen && (
+                <div className="grid grid-cols-2 gap-1.5 border-t border-white/10 bg-[#100c1d] p-2.5 text-xs font-bold">
+                  <Link to="/" className="flex items-center gap-2 rounded-xl bg-white/5 px-3 py-2.5 hover:bg-white/10">
+                    <Home className="size-4 text-cyan-300" />
+                    صفحه اصلی
+                  </Link>
+                  <Link to="/market" className="flex items-center gap-2 rounded-xl bg-white/5 px-3 py-2.5 hover:bg-white/10">
+                    <Store className="size-4 text-violet-300" />
+                    استیم مارکت
+                  </Link>
+                  <Link to="/servers" className="flex items-center gap-2 rounded-xl bg-white/5 px-3 py-2.5 hover:bg-white/10">
+                    <ServerCog className="size-4 text-sky-300" />
+                    سرور ها
+                  </Link>
+                  <Link to="/my-servers" className="flex items-center gap-2 rounded-xl bg-white/5 px-3 py-2.5 hover:bg-white/10">
+                    <Server className="size-4 text-emerald-300" />
+                    سرورهای من
+                  </Link>
+                  <Link to="/vip" className="flex items-center gap-2 rounded-xl bg-white/5 px-3 py-2.5 hover:bg-white/10">
+                    <Crown className="size-4 text-amber-300" />
+                    اشتراک VIP
+                  </Link>
+                  <Link to="/guide" className="flex items-center gap-2 rounded-xl bg-white/5 px-3 py-2.5 hover:bg-white/10">
+                    <BookOpen className="size-4 text-fuchsia-300" />
+                    راهنما و آموزش
+                  </Link>
+                  <Link to="/admin" className="col-span-2 flex items-center justify-center gap-2 rounded-xl border border-violet-400/25 bg-violet-500/10 px-3 py-2.5 text-violet-200">
+                    <Settings className="size-4" />
+                    پنل مدیریت
+                  </Link>
+                </div>
+              )}
+            </header>
+
+            {/* ردیف دسترسی سریع زیر هدر */}
+            <div className="mt-2 flex gap-2 overflow-x-auto pb-1">
+              {QUICK_LINKS.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <Link
+                    key={item.to}
+                    to={item.to}
+                    className="flex shrink-0 items-center gap-1.5 rounded-xl border border-white/10 bg-[#141022]/85 px-3 py-1.5 text-[11px] font-bold text-white/85 transition hover:border-cyan-400/35 hover:text-white"
+                  >
+                    <Icon className={`size-3.5 ${item.accent}`} />
+                    <span>{item.label}</span>
+                  </Link>
+                );
+              })}
+            </div>
+          </div>
+
+          <main className="mx-auto max-w-7xl px-3 py-5 pb-28 lg:pb-8">
             <Outlet />
           </main>
 
-          {/* منوی پایین صفحه — فقط برای گوشی و تبلت، و در /market مخفی می‌شود تا با زیرمنوی مارکت تداخل نداشته باشد */}
+          {/* منوی پایین موبایل (در /market مخفی می‌شود تا با زیرمنوی مارکت تداخل نداشته باشد) */}
           {!isMarket && (
             <nav
               aria-label="منوی پایین"
@@ -481,10 +478,8 @@ function RootComponent() {
             >
               <div className="relative border-t border-white/15 bg-gradient-to-b from-[#1c1824] to-[#120f18] px-1 pt-1.5 pb-2 shadow-[0_-8px_30px_rgba(0,0,0,0.45)]">
                 <div className="grid grid-cols-5 items-end gap-0.5">
-                  {/* ۱. راست‌ترین: پروفایل */}
                   <ProfileBottomButton />
 
-                  {/* ۲. سرورهای من */}
                   <Link
                     to="/my-servers"
                     className={`${navBtnBase} ${isMyServers ? navBtnActive : navBtnIdle}`}
@@ -493,7 +488,6 @@ function RootComponent() {
                     <span className="truncate">سرورهای من</span>
                   </Link>
 
-                  {/* ۳. وسط (برجسته): استیم مارکت */}
                   <Link
                     to="/market"
                     className="group relative -mt-8 flex flex-col items-center gap-1 pb-1"
@@ -523,7 +517,6 @@ function RootComponent() {
                     </span>
                   </Link>
 
-                  {/* ۴. اشتراک VIP */}
                   <Link
                     to="/vip"
                     className={`${navBtnBase} ${isVip ? navBtnActive : navBtnIdle}`}
@@ -532,7 +525,6 @@ function RootComponent() {
                     <span className="truncate">اشتراک VIP</span>
                   </Link>
 
-                  {/* ۵. چپ‌ترین: سرور ها */}
                   <Link
                     to="/servers"
                     className={`${navBtnBase} ${isServers ? navBtnActive : navBtnIdle}`}
