@@ -141,9 +141,9 @@ const QUICK_LINKS = [
 ];
 
 const navBtnBase =
-  "flex flex-col items-center justify-center gap-1 rounded-xl py-1.5 text-[11px] font-medium transition-colors";
-const navBtnActive = "text-cyan-300 font-bold";
-const navBtnIdle = "text-white/70 hover:text-white";
+  "flex h-full flex-col items-center justify-end gap-1.5 rounded-xl pb-1 pt-2 text-[11px] font-medium transition-colors";
+const navBtnActive = "font-bold text-cyan-300";
+const navBtnIdle = "text-[#b6bdd4] hover:text-white";
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
@@ -348,7 +348,7 @@ function ProfileBottomButton() {
       onClick={openAuth}
       className={`${navBtnBase} ${navBtnIdle}`}
     >
-      <User className="size-6 stroke-[1.75]" />
+      <User className="size-6 stroke-[1.7]" />
       <span className="truncate">پروفایل</span>
     </button>
   );
@@ -554,55 +554,63 @@ function RootComponent() {
             {!isMarket && (
               <nav
                 aria-label="منوی پایین"
-                className="fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-[#0d0c16]/95 px-2 pb-[max(env(safe-area-inset-bottom),8px)] pt-1.5 backdrop-blur lg:hidden"
+                className="fixed inset-x-0 bottom-0 z-40 border-t border-white/[0.08] bg-[#0e0c18]/98 px-1.5 pb-[max(env(safe-area-inset-bottom),8px)] pt-1 backdrop-blur lg:hidden"
               >
-                <div className="mx-auto grid max-w-lg grid-cols-5 items-end gap-1">
+                <div className="mx-auto grid max-w-lg grid-cols-5 items-end gap-0.5">
+                  {/* ۱. پروفایل (راست) */}
                   <ProfileBottomButton />
 
+                  {/* ۲. سرور ها */}
                   <Link
                     to="/my-servers"
-                    className={`${navBtnBase} ${isMyServers ? `${navBtnActive} bg-white/5` : navBtnIdle}`}
+                    className={`${navBtnBase} ${isMyServers ? navBtnActive : navBtnIdle}`}
                   >
-                    <Server
-                      className={`size-6 stroke-[1.75] ${isMyServers ? "text-violet-400" : ""}`}
-                    />
-                    <span className="truncate">سرورهای من</span>
+                    <Server className="size-6 stroke-[1.7]" />
+                    <span className="truncate">سرور ها</span>
                   </Link>
 
+                  {/* ۳. شاپ مارکت (وسط، برجسته هشت‌ضلعی) */}
                   <Link
                     to="/market"
-                    className="relative -mt-7 flex flex-col items-center gap-1"
+                    className="relative -mt-7 flex h-full flex-col items-center justify-end gap-1 pb-1"
                   >
                     <span
                       style={{ clipPath: OCTAGON }}
-                      className="flex size-14 items-center justify-center bg-gradient-to-br from-cyan-400 via-violet-500 to-fuchsia-500 p-[2px] shadow-[0_0_24px_rgba(139,92,246,0.55)]"
+                      className="flex size-[62px] items-center justify-center bg-[#0e0c18] p-[3px] shadow-[0_0_26px_rgba(124,58,237,0.5)]"
                     >
                       <span
                         style={{ clipPath: OCTAGON }}
-                        className="flex size-full items-center justify-center bg-[#161529] text-cyan-300"
+                        className="flex size-full items-center justify-center bg-gradient-to-br from-cyan-400 via-violet-500 to-fuchsia-500 p-[2.5px]"
                       >
-                        <Store className="size-6 stroke-[2]" />
+                        <span
+                          style={{ clipPath: OCTAGON }}
+                          className="flex size-full items-center justify-center bg-gradient-to-b from-[#1e1840] to-[#110e24] text-cyan-300"
+                        >
+                          <Store className="size-7 stroke-[2]" />
+                        </span>
                       </span>
                     </span>
-                    <span className="text-[11px] font-black text-white">
+                    <span className="whitespace-nowrap text-[11px] font-black text-white">
                       شاپ مارکت
                     </span>
                   </Link>
 
+                  {/* ۴. اشتراک VIP */}
                   <Link
                     to="/vip"
                     className={`${navBtnBase} ${isVip ? navBtnActive : navBtnIdle}`}
                   >
-                    <Crown className="size-6 stroke-[1.75]" />
+                    <Crown className="size-6 stroke-[1.7]" />
                     <span className="truncate">اشتراک VIP</span>
                   </Link>
 
+                  {/* ۵. خرید سرور (چپ) */}
                   <Link
                     to="/servers"
                     className={`${navBtnBase} ${isServers ? navBtnActive : navBtnIdle}`}
                   >
-                    <ServerCog className="size-6 stroke-[1.75]" />
-                    <span className="truncate">سرور ها</span>
+                    <ServerCog className="size-6 stroke-[1.7]" />
+                    <span className="truncate">خرید سرور</span>
                   </Link>
                 </div>
               </nav>
