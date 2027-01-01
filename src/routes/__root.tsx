@@ -569,25 +569,20 @@ function RootComponent() {
                     <span className="truncate">سرور ها</span>
                   </Link>
 
-                  {/* ۳. شاپ مارکت (وسط، برجسته هشت‌ضلعی) */}
+                  {/* ۳. شاپ مارکت (همان هشت‌ضلعی قبلی) */}
                   <Link
                     to="/market"
-                    className="relative -mt-7 flex h-full flex-col items-center justify-end gap-1 pb-1"
+                    className="relative -mt-7 flex flex-col items-center gap-1"
                   >
                     <span
                       style={{ clipPath: OCTAGON }}
-                      className="flex size-[62px] items-center justify-center bg-[#0e0c18] p-[3px] shadow-[0_0_26px_rgba(124,58,237,0.5)]"
+                      className="flex size-14 items-center justify-center bg-gradient-to-br from-cyan-400 via-violet-500 to-fuchsia-500 p-[2px] shadow-[0_0_24px_rgba(139,92,246,0.55)]"
                     >
                       <span
                         style={{ clipPath: OCTAGON }}
-                        className="flex size-full items-center justify-center bg-gradient-to-br from-cyan-400 via-violet-500 to-fuchsia-500 p-[2.5px]"
+                        className="flex size-full items-center justify-center bg-[#161529] text-cyan-300"
                       >
-                        <span
-                          style={{ clipPath: OCTAGON }}
-                          className="flex size-full items-center justify-center bg-gradient-to-b from-[#1e1840] to-[#110e24] text-cyan-300"
-                        >
-                          <Store className="size-7 stroke-[2]" />
-                        </span>
+                        <Store className="size-6 stroke-[2]" />
                       </span>
                     </span>
                     <span className="whitespace-nowrap text-[11px] font-black text-white">
