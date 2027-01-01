@@ -28,6 +28,7 @@ import { useState, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { AuthProvider, useAuthModal } from "../components/auth-modal";
+import { IranAiChat } from "../components/iran-ai-chat";
 import { MarketProvider } from "../components/market-store";
 import { TopBanner } from "../components/top-banner";
 
@@ -159,6 +160,7 @@ function ProfileBottomButton() {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [aiOpen, setAiOpen] = useState(false);
 
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const isHome = pathname === "/";
@@ -174,13 +176,7 @@ function RootComponent() {
         <MarketProvider>
           <div className="min-h-screen bg-[#0c0a14] text-white">
             {/* بنر کشیدنی ۵تایی و شبکه‌های اجتماعی */}
-            {!isProfile && (
-              <TopBanner
-                onOpenAi={() =>
-                  alert("پنجره‌ی گفتگوی IranAI در مرحله‌ی بعدی اضافه می‌شود.")
-                }
-              />
-            )}
+            {!isProfile && <TopBanner onOpenAi={() => setAiOpen(true)} />}
 
             {/* نوار معامله‌ی زنده (نمونه) */}
             <div className="mx-auto mt-2.5 max-w-6xl px-2.5">
@@ -423,6 +419,8 @@ function RootComponent() {
               </nav>
             )}
           </div>
+
+          <IranAiChat open={aiOpen} onClose={() => setAiOpen(false)} />
         </MarketProvider>
       </AuthProvider>
     </QueryClientProvider>
