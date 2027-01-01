@@ -32,32 +32,62 @@ import { MarketProvider } from "../components/market-store";
 import { TopBanner } from "../components/top-banner";
 
 const OCTAGON =
-  "polygon(30% 0%, 70% 0%, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0% 70%, 0% 30%)";
+  "polygon(28% 0%, 72% 0%, 100% 28%, 100% 72%, 72% 100%, 28% 100%, 0% 72%, 0% 28%)";
 
 const HEX_LOGO =
   "polygon(25% 4%, 75% 4%, 100% 50%, 75% 96%, 25% 96%, 0% 50%)";
 
 const HEADER_STATS = [
-  { label: "آنلاین", value: "549", icon: Activity, color: "text-emerald-300", bg: "bg-emerald-500/15" },
-  { label: "بازیکن", value: "854", icon: Gamepad2, color: "text-cyan-300", bg: "bg-cyan-500/15" },
-  { label: "سرور", value: "375", icon: Server, color: "text-violet-300", bg: "bg-violet-500/15" },
-  { label: "اعضا", value: "104K", icon: Users, color: "text-amber-300", bg: "bg-amber-500/15" },
-  { label: "VIP", value: "979", icon: Crown, color: "text-fuchsia-300", bg: "bg-fuchsia-500/15" },
+  {
+    label: "آنلاین",
+    value: "549",
+    icon: Activity,
+    color: "text-emerald-400",
+    bg: "bg-emerald-500/15 ring-emerald-400/25",
+  },
+  {
+    label: "بازیکن",
+    value: "854",
+    icon: Gamepad2,
+    color: "text-cyan-400",
+    bg: "bg-cyan-500/15 ring-cyan-400/25",
+  },
+  {
+    label: "سرور",
+    value: "375",
+    icon: Server,
+    color: "text-violet-400",
+    bg: "bg-violet-500/15 ring-violet-400/25",
+  },
+  {
+    label: "اعضا",
+    value: "104,963",
+    icon: Users,
+    color: "text-slate-200",
+    bg: "bg-slate-400/15 ring-slate-300/20",
+  },
+  {
+    label: "وی‌آی‌پی",
+    value: "979",
+    icon: Crown,
+    color: "text-amber-400",
+    bg: "bg-amber-500/15 ring-amber-400/25",
+  },
 ];
 
 const QUICK_LINKS = [
-  { label: "صفحه اصلی", to: "/" as const, icon: Home, accent: "text-cyan-300" },
-  { label: "شاپ مارکت", to: "/market" as const, icon: ShoppingCart, accent: "text-violet-300" },
-  { label: "سرور ها", to: "/servers" as const, icon: Server, accent: "text-sky-300" },
+  { label: "شاپ مارکت", to: "/market" as const, icon: Store, accent: "text-violet-400" },
+  { label: "سرور ها", to: "/servers" as const, icon: ShoppingCart, accent: "text-violet-300" },
   { label: "اشتراک VIP", to: "/vip" as const, icon: Crown, accent: "text-amber-300" },
   { label: "سرورهای من", to: "/my-servers" as const, icon: ServerCog, accent: "text-emerald-300" },
+  { label: "صفحه اصلی", to: "/" as const, icon: Home, accent: "text-cyan-300" },
   { label: "راهنما", to: "/guide" as const, icon: BookOpen, accent: "text-fuchsia-300" },
 ];
 
 const navBtnBase =
-  "flex flex-col items-center justify-center gap-1 rounded-xl py-1.5 text-[10px] font-medium transition-colors";
+  "flex flex-col items-center justify-center gap-1 rounded-xl py-1.5 text-[11px] font-medium transition-colors";
 const navBtnActive = "text-cyan-300 font-bold";
-const navBtnIdle = "text-white/65 hover:text-white";
+const navBtnIdle = "text-white/70 hover:text-white";
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
@@ -104,10 +134,10 @@ function HeaderLoginButton() {
     <button
       type="button"
       onClick={openAuth}
-      className="flex shrink-0 items-center gap-1.5 rounded-xl border border-violet-300/35 bg-gradient-to-l from-violet-600 to-fuchsia-600 px-3 py-2 text-xs font-bold text-white shadow-[0_0_18px_rgba(139,92,246,0.45)] transition active:scale-95"
+      className="flex shrink-0 items-center gap-2 rounded-2xl border border-violet-300/35 bg-gradient-to-l from-violet-600 to-violet-500 px-5 py-3 text-sm font-extrabold text-white shadow-[0_0_22px_rgba(139,92,246,0.5)] transition active:scale-95"
     >
       <LogIn className="size-4" />
-      <span>ورود / ثبت‌نام</span>
+      <span>ورود/ثبت نام</span>
     </button>
   );
 }
@@ -153,46 +183,61 @@ function RootComponent() {
             )}
 
             {/* نوار معامله‌ی زنده (نمونه) */}
-            <div className="mx-auto mt-2 max-w-6xl px-2.5">
-              <div className="flex items-center justify-between rounded-xl border border-white/10 bg-[#110f1d] px-3 py-1.5 text-[11px] text-white/80">
-                <span className="flex items-center gap-1.5 truncate">
-                  <span className="size-2 shrink-0 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]" />
-                  <span className="truncate font-medium">
-                    معامله نمونه: AWP | Safari Mesh
-                  </span>
-                </span>
-                <span className="shrink-0 font-bold text-cyan-300">
-                  ۴۹,۰۰۰ تومان
-                </span>
+            <div className="mx-auto mt-2.5 max-w-6xl px-2.5">
+              <div className="flex items-center gap-3 rounded-xl border border-white/10 bg-[#131722] px-3 py-2 shadow-[0_6px_20px_rgba(0,0,0,0.35)]">
+                <div className="shrink-0 text-right leading-tight">
+                  <div className="flex items-center gap-1.5 text-[11px]">
+                    <span className="font-bold text-cyan-300">خرید</span>
+                    <span className="text-white/55">نمونه</span>
+                  </div>
+                  <div className="text-xs font-black text-cyan-300 tabular-nums">
+                    76,000 <span className="text-[10px] font-medium">تومان</span>
+                  </div>
+                </div>
+
+                <div className="h-7 w-px shrink-0 bg-white/10" />
+
+                <div className="min-w-0 flex-1 text-left leading-tight" dir="ltr">
+                  <div className="truncate text-xs font-bold text-white">
+                    AWP | Safari Mesh
+                  </div>
+                  <div className="text-[10px] text-white/50" dir="rtl">
+                    ۱۳ دقیقه پیش
+                  </div>
+                </div>
+
+                <div className="flex size-10 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-cyan-300">
+                  <Store className="size-5" />
+                </div>
               </div>
             </div>
 
             {/* هدر اصلی */}
-            <header className="sticky top-0 z-30 mx-auto mt-2 max-w-6xl px-2.5">
-              <div className="rounded-2xl border border-violet-400/25 bg-[#120e21]/95 px-2.5 py-2 shadow-[0_8px_32px_rgba(0,0,0,0.45)] backdrop-blur">
-                <div className="flex items-center justify-between gap-2">
-                  {/* راست: منو + لوگو */}
-                  <div className="flex items-center gap-2">
+            <header className="sticky top-0 z-30 mx-auto mt-2.5 max-w-6xl px-2.5">
+              <div className="rounded-2xl border border-violet-400/35 bg-[#141026]/95 px-3 py-2.5 shadow-[0_10px_36px_rgba(0,0,0,0.5)] backdrop-blur">
+                <div className="flex items-center justify-between gap-2.5">
+                  {/* راست: دکمه‌ی همبرگری بزرگ + لوگو */}
+                  <div className="flex items-center gap-2.5">
                     <button
                       type="button"
                       aria-label="منوی سایت"
                       onClick={() => setMenuOpen((v) => !v)}
-                      className="flex size-10 items-center justify-center rounded-xl border border-violet-300/30 bg-violet-600/80 text-white shadow-[0_0_14px_rgba(139,92,246,0.4)] transition active:scale-95 lg:hidden"
+                      className="flex size-12 shrink-0 items-center justify-center rounded-2xl border border-violet-300/35 bg-gradient-to-b from-violet-500 to-violet-700 text-white shadow-[0_0_22px_rgba(139,92,246,0.55)] transition active:scale-95 lg:hidden"
                     >
-                      {menuOpen ? <X className="size-5" /> : <Menu className="size-5" />}
+                      {menuOpen ? <X className="size-6" /> : <Menu className="size-6" />}
                     </button>
 
                     <Link
                       to="/"
                       aria-label="بازگشت به صفحه اصلی Iran Gaming"
-                      className="flex items-center gap-2"
+                      className="flex items-center gap-2.5"
                     >
                       <span
                         style={{ clipPath: HEX_LOGO }}
-                        className={`flex size-10 items-center justify-center bg-gradient-to-br from-violet-500 via-fuchsia-500 to-cyan-400 text-sm font-black text-white transition ${
+                        className={`flex size-11 items-center justify-center bg-gradient-to-br from-violet-500 via-fuchsia-500 to-cyan-400 text-sm font-black text-white transition ${
                           isHome
-                            ? "shadow-[0_0_24px_rgba(69,227,209,0.75)] ring-2 ring-cyan-300/70"
-                            : "shadow-[0_0_14px_rgba(168,85,247,0.5)]"
+                            ? "shadow-[0_0_24px_rgba(69,227,209,0.8)] ring-2 ring-cyan-300/75"
+                            : "shadow-[0_0_16px_rgba(168,85,247,0.55)]"
                         }`}
                       >
                         IG
@@ -234,30 +279,30 @@ function RootComponent() {
                     </Link>
                   </nav>
 
-                  {/* چپ: ورود/ثبت‌نام */}
+                  {/* چپ: ورود/ثبت‌نام پهن */}
                   <HeaderLoginButton />
                 </div>
 
-                {/* نوار ۵ آمار (نمونه) */}
-                <div className="mt-2 grid grid-cols-5 gap-1.5 border-t border-white/10 pt-2">
+                {/* نوار ۵ آمار افقی (نمونه) */}
+                <div className="mt-2.5 flex items-center gap-3 overflow-x-auto border-t border-white/10 pt-2.5 lg:grid lg:grid-cols-5 lg:gap-2">
                   {HEADER_STATS.map((s) => {
                     const Icon = s.icon;
                     return (
                       <div
                         key={s.label}
-                        className="flex flex-col items-center gap-0.5 rounded-lg bg-white/[0.03] px-1 py-1.5 sm:flex-row sm:justify-center sm:gap-1.5"
+                        className="flex shrink-0 items-center gap-2 lg:justify-center"
                       >
                         <span
-                          className={`flex size-6 shrink-0 items-center justify-center rounded-md ${s.bg} ${s.color}`}
+                          className={`flex size-9 shrink-0 items-center justify-center rounded-xl ring-1 ${s.bg} ${s.color}`}
                         >
-                          <Icon className="size-3.5" />
+                          <Icon className="size-4" />
                         </span>
-                        <div className="text-center leading-tight sm:text-right">
-                          <div className="text-[11px] font-black text-white">
-                            {s.value}
-                          </div>
-                          <div className="text-[9px] text-white/55">
+                        <div className="leading-tight">
+                          <div className="text-[10px] text-white/55">
                             {s.label}
+                          </div>
+                          <div className="text-sm font-black text-white tabular-nums">
+                            {s.value}
                           </div>
                         </div>
                       </div>
@@ -267,7 +312,7 @@ function RootComponent() {
 
                 {/* منوی همبرگری موبایل */}
                 {menuOpen && (
-                  <div className="mt-2 grid grid-cols-2 gap-1.5 border-t border-white/10 pt-2 lg:hidden">
+                  <div className="mt-2.5 grid grid-cols-2 gap-1.5 border-t border-white/10 pt-2.5 lg:hidden">
                     {QUICK_LINKS.map((item) => {
                       const Icon = item.icon;
                       return (
@@ -275,7 +320,7 @@ function RootComponent() {
                           key={item.to}
                           to={item.to}
                           onClick={() => setMenuOpen(false)}
-                          className="flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2 text-xs font-bold text-white/90"
+                          className="flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2.5 text-xs font-bold text-white/90"
                         >
                           <Icon className={`size-4 ${item.accent}`} />
                           <span>{item.label}</span>
@@ -285,7 +330,7 @@ function RootComponent() {
                     <Link
                       to="/admin"
                       onClick={() => setMenuOpen(false)}
-                      className="col-span-2 flex items-center justify-center gap-2 rounded-xl border border-cyan-400/25 bg-cyan-500/10 px-3 py-2 text-xs font-bold text-cyan-200"
+                      className="col-span-2 flex items-center justify-center gap-2 rounded-xl border border-cyan-400/25 bg-cyan-500/10 px-3 py-2.5 text-xs font-bold text-cyan-200"
                     >
                       <Settings className="size-4" />
                       <span>پنل مدیریت</span>
@@ -294,8 +339,8 @@ function RootComponent() {
                 )}
               </div>
 
-              {/* ردیف دسترسی سریع */}
-              <div className="mt-2 flex items-center gap-1.5 overflow-x-auto pb-1 lg:hidden">
+              {/* ردیف دسترسی سریع بدون قاب */}
+              <div className="mt-2 flex items-center gap-5 overflow-x-auto px-2 py-2 lg:hidden">
                 {QUICK_LINKS.map((item) => {
                   const Icon = item.icon;
                   const active = pathname === item.to;
@@ -303,13 +348,11 @@ function RootComponent() {
                     <Link
                       key={item.to}
                       to={item.to}
-                      className={`flex shrink-0 items-center gap-1.5 rounded-xl border px-3 py-1.5 text-[11px] font-bold transition ${
-                        active
-                          ? "border-cyan-300/40 bg-cyan-400/15 text-cyan-200"
-                          : "border-white/10 bg-[#141022] text-white/75"
+                      className={`flex shrink-0 items-center gap-1.5 text-sm font-bold transition ${
+                        active ? "text-cyan-300" : "text-white/85 hover:text-white"
                       }`}
                     >
-                      <Icon className={`size-3.5 ${item.accent}`} />
+                      <Icon className={`size-4 ${active ? "text-cyan-300" : item.accent}`} />
                       <span>{item.label}</span>
                     </Link>
                   );
@@ -318,7 +361,7 @@ function RootComponent() {
             </header>
 
             {/* محتوای هر صفحه */}
-            <main className="mx-auto max-w-6xl px-2.5 pb-28 pt-3 lg:pb-10">
+            <main className="mx-auto max-w-6xl px-2.5 pb-28 pt-2 lg:pb-10">
               <Outlet />
             </main>
 
@@ -326,7 +369,7 @@ function RootComponent() {
             {!isMarket && (
               <nav
                 aria-label="منوی پایین"
-                className="fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-[#0d0b17]/95 px-2 pb-[max(env(safe-area-inset-bottom),8px)] pt-1.5 backdrop-blur lg:hidden"
+                className="fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-[#0d0c16]/95 px-2 pb-[max(env(safe-area-inset-bottom),8px)] pt-1.5 backdrop-blur lg:hidden"
               >
                 <div className="mx-auto grid max-w-lg grid-cols-5 items-end gap-1">
                   <ProfileBottomButton />
@@ -335,7 +378,9 @@ function RootComponent() {
                     to="/my-servers"
                     className={`${navBtnBase} ${isMyServers ? `${navBtnActive} bg-white/5` : navBtnIdle}`}
                   >
-                    <Server className={`size-6 stroke-[1.75] ${isMyServers ? "text-violet-400" : ""}`} />
+                    <Server
+                      className={`size-6 stroke-[1.75] ${isMyServers ? "text-violet-400" : ""}`}
+                    />
                     <span className="truncate">سرورهای من</span>
                   </Link>
 
@@ -345,11 +390,16 @@ function RootComponent() {
                   >
                     <span
                       style={{ clipPath: OCTAGON }}
-                      className="flex size-14 items-center justify-center bg-gradient-to-br from-cyan-400 via-teal-400 to-violet-600 text-[#090714] shadow-[0_0_24px_rgba(69,227,209,0.45)]"
+                      className="flex size-14 items-center justify-center bg-gradient-to-br from-cyan-400 via-violet-500 to-fuchsia-500 p-[2px] shadow-[0_0_24px_rgba(139,92,246,0.55)]"
                     >
-                      <Store className="size-6 stroke-[2.2]" />
+                      <span
+                        style={{ clipPath: OCTAGON }}
+                        className="flex size-full items-center justify-center bg-[#161529] text-cyan-300"
+                      >
+                        <Store className="size-6 stroke-[2]" />
+                      </span>
                     </span>
-                    <span className="text-[10px] font-black text-cyan-300">
+                    <span className="text-[11px] font-black text-white">
                       شاپ مارکت
                     </span>
                   </Link>
