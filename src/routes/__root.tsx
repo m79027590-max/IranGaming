@@ -368,9 +368,9 @@ function RootComponent() {
   const isVip = pathname.startsWith("/vip");
   const isProfile = pathname.startsWith("/profile");
 
-  // در صفحه شاپ مارکت، صفحه خودکار می‌آید پایین روی شروع فروشگاه زیر هدر باریک
+  // در همه‌ی صفحات به‌جز صفحه اصلی، هدر باریک می‌ماند و صفحه نرم روی شروع محتوا می‌رود
   useEffect(() => {
-    if (isMarket) {
+    if (!isHome) {
       const id = window.requestAnimationFrame(() => {
         const el = mainRef.current;
         if (!el) return;
@@ -380,7 +380,7 @@ function RootComponent() {
       return () => window.cancelAnimationFrame(id);
     }
     window.scrollTo({ top: 0, behavior: "auto" });
-  }, [pathname, isMarket]);
+  }, [pathname, isHome]);
 
   return (
     <QueryClientProvider client={queryClient}>
@@ -464,8 +464,8 @@ function RootComponent() {
                   <HeaderLoginButton />
                 </div>
 
-                {/* نوار ۵ آمار افقی (نمونه) - در صفحه شاپ مارکت جمع می‌شود */}
-                {!isMarket && (
+                {/* نوار ۵ آمار افقی (نمونه) - فقط در صفحه اصلی */}
+                {isHome && (
                   <div className="mt-2.5 flex items-center gap-3 overflow-x-auto border-t border-white/10 pt-2.5 lg:grid lg:grid-cols-5 lg:gap-2">
                     {HEADER_STATS.map((s) => {
                       const Icon = s.icon;
@@ -522,8 +522,8 @@ function RootComponent() {
                 )}
               </div>
 
-              {/* ردیف دسترسی سریع بدون قاب - در صفحه شاپ مارکت جمع می‌شود */}
-              {!isMarket && (
+              {/* ردیف دسترسی سریع بدون قاب - فقط در صفحه اصلی */}
+              {isHome && (
                 <div className="mt-2 flex items-center gap-5 overflow-x-auto px-2 py-2 lg:hidden">
                   {QUICK_LINKS.map((item) => {
                     const Icon = item.icon;
