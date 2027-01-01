@@ -18,13 +18,14 @@ import {
   Server,
   ServerCog,
   Settings,
+  ShoppingBag,
   ShoppingCart,
   Store,
   User,
   Users,
   X,
 } from "lucide-react";
-import { useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { AuthProvider, useAuthModal } from "../components/auth-modal";
@@ -37,6 +38,60 @@ const OCTAGON =
 
 const HEX_LOGO =
   "polygon(25% 4%, 75% 4%, 100% 50%, 75% 96%, 25% 96%, 0% 50%)";
+
+type LiveTrade = {
+  id: string;
+  action: "خرید" | "فروش";
+  user: string;
+  item: string;
+  price: number;
+  time: string;
+  image?: string;
+};
+
+// فعلاً نمونه‌ی خریدهای اخیر است؛ بعد از اتصال به فروشگاه واقعی، از سرور پر می‌شود
+const SAMPLE_TRADES: LiveTrade[] = [
+  {
+    id: "t1",
+    action: "خرید",
+    user: "sina001",
+    item: "Olive Polycam",
+    price: 139000,
+    time: "۳ دقیقه پیش",
+  },
+  {
+    id: "t2",
+    action: "خرید",
+    user: "erbuse",
+    item: "Red Quartz",
+    price: 76000,
+    time: "۱ ساعت پیش",
+  },
+  {
+    id: "t3",
+    action: "فروش",
+    user: "ali_cs",
+    item: "AWP | Safari Mesh",
+    price: 215000,
+    time: "۲ ساعت پیش",
+  },
+  {
+    id: "t4",
+    action: "خرید",
+    user: "mmd_pro",
+    item: "AK-47 | Slate",
+    price: 340000,
+    time: "۳ ساعت پیش",
+  },
+  {
+    id: "t5",
+    action: "خرید",
+    user: "parsa_gg",
+    item: "Deagle | Blue Ply",
+    price: 92000,
+    time: "۵ ساعت پیش",
+  },
+];
 
 const HEADER_STATS = [
   {
@@ -129,6 +184,148 @@ function RootShell({ children }: { children: ReactNode }) {
   );
 }
 
+function LiveTradesBar({ trades = SAMPLE_TRADES }: { trades?: LiveTrade[] }) {
+  const scrollerRef = useRef<HTMLDivElement>(null);
+  const dragState = useRef<{ active: boolean; startX: number; scrollLeft: number }>({
+    active: false,
+    startX: 0,
+    scrollLeft: 0,
+  });
+  const [paused, setPaused] = useState(false);
+
+  // حرکت نرم خودکار وقتی کاربر دست نزده است
+  useEffect(() => {
+    if (paused) return;
+    const el = scrollerRef.current;
+    if (!el) return;
+
+    const timer = window.setInterval(() => {
+      const atEnd = el.scrollLeft + el.clientWidth >= el.scrollWidth - 8;
+      if (atEnd) {
+        el.scrollTo({ left: 0, behavior: "smooth" });
+      } else {
+        el.scrollBy({ left: 300, behavior: "smooth" });
+      }
+    }, 4500);
+
+    return () => window.clearInterval(timer);
+  }, [paused]);
+
+  const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType === "touch") {
+      setPaused(true);
+      return;
+    }
+    const el = scrollerRef.current;
+    if (!el) return;
+    dragState.current = {
+      active: true,
+      startX: e.clientX,
+      scrollLeft: el.scrollLeft,
+    };
+    setPaused(true);
+    el.setPointerCapture(e.pointerId);
+  };
+
+  const onPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!dragState.current.active) return;
+    const el = scrollerRef.current;
+    if (!el) return;
+    const dx = e.clientX - dragState.current.startX;
+    el.scrollLeft = dragState.current.scrollLeft - dx;
+  };
+
+  const onPointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (dragState.current.active) {
+      dragState.current.active = false;
+      scrollerRef.current?.releasePointerCapture?.(e.pointerId);
+    }
+    setPaused(false);
+  };
+
+  return (
+    <div className="mx-auto mt-2 max-w-6xl px-2.5">
+      <div
+        ref={scrollerRef}
+        dir="ltr"
+        onPointerDown={onPointerDown}
+        onPointerMove={onPointerMove}
+        onPointerUp={onPointerUp}
+        onPointerCancel={onPointerUp}
+        onMouseEnter={() => setPaused(true)}
+        onMouseLeave={() => setPaused(false)}
+        className="flex cursor-grab select-none snap-x snap-mandatory gap-2.5 overflow-x-auto py-0.5 active:cursor-grabbing [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      >
+        {trades.map((t) => {
+          const isBuy = t.action === "خرید";
+          return (
+            <div
+              key={t.id}
+              className={`flex h-[54px] w-[82vw] max-w-[330px] shrink-0 snap-start items-center gap-2.5 rounded-full border bg-gradient-to-r px-1.5 shadow-[0_4px_16px_rgba(0,0,0,0.4)] transition ${
+                isBuy
+                  ? "border-cyan-400/75 from-[#0d2233] via-[#101626] to-[#0b1f30]"
+                  : "border-fuchsia-400/70 from-[#23122e] via-[#121426] to-[#26112c]"
+              }`}
+            >
+              {/* تصویر یا آیکون آیتم (سمت چپ) */}
+              <div className="flex h-10 w-12 shrink-0 items-center justify-center overflow-hidden rounded-full bg-white/[0.06]">
+                {t.image ? (
+                  <img
+                    src={t.image}
+                    alt={t.item}
+                    draggable={false}
+                    className="h-full w-full object-contain p-0.5"
+                  />
+                ) : (
+                  <ShoppingBag
+                    className={`size-5 ${isBuy ? "text-cyan-300" : "text-fuchsia-300"}`}
+                  />
+                )}
+              </div>
+
+              {/* نام آیتم و زمان (وسط) */}
+              <div className="min-w-0 flex-1 text-left leading-tight">
+                <div
+                  className={`truncate text-[13px] font-bold ${
+                    isBuy ? "text-cyan-300/90" : "text-fuchsia-300/90"
+                  }`}
+                >
+                  {t.item}
+                </div>
+                <div className="text-[11px] text-white/60" dir="rtl">
+                  {t.time}
+                </div>
+              </div>
+
+              {/* خرید/فروش + نام کاربر + قیمت (سمت راست) */}
+              <div className="shrink-0 pl-1 pr-3 text-right leading-tight" dir="rtl">
+                <div className="flex items-center justify-end gap-1.5 text-[11px]">
+                  <span
+                    className={`font-bold ${isBuy ? "text-cyan-300" : "text-fuchsia-300"}`}
+                  >
+                    {t.action}
+                  </span>
+                  <span className="max-w-[72px] truncate text-white/65" dir="ltr">
+                    {t.user}
+                  </span>
+                </div>
+                <div
+                  className={`flex items-baseline justify-end gap-1 text-[13px] font-black tabular-nums ${
+                    isBuy ? "text-cyan-300" : "text-fuchsia-300"
+                  }`}
+                >
+                  <span>{t.price.toLocaleString("en-US")}</span>
+                  <span className="text-[9px] font-medium text-white/70">تومان</span>
+                </div>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
 function HeaderLoginButton() {
   const { openAuth } = useAuthModal();
   return (
@@ -161,6 +358,7 @@ function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const [menuOpen, setMenuOpen] = useState(false);
   const [aiOpen, setAiOpen] = useState(false);
+  const mainRef = useRef<HTMLElement>(null);
 
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const isHome = pathname === "/";
@@ -170,6 +368,20 @@ function RootComponent() {
   const isVip = pathname.startsWith("/vip");
   const isProfile = pathname.startsWith("/profile");
 
+  // در صفحه شاپ مارکت، صفحه خودکار می‌آید پایین روی شروع فروشگاه زیر هدر باریک
+  useEffect(() => {
+    if (isMarket) {
+      const id = window.requestAnimationFrame(() => {
+        const el = mainRef.current;
+        if (!el) return;
+        const target = Math.max(0, el.offsetTop - 78);
+        window.scrollTo({ top: target, behavior: "smooth" });
+      });
+      return () => window.cancelAnimationFrame(id);
+    }
+    window.scrollTo({ top: 0, behavior: "auto" });
+  }, [pathname, isMarket]);
+
   return (
     <QueryClientProvider client={queryClient}>
       <AuthProvider>
@@ -178,35 +390,8 @@ function RootComponent() {
             {/* بنر کشیدنی ۵تایی و شبکه‌های اجتماعی */}
             {!isProfile && <TopBanner onOpenAi={() => setAiOpen(true)} />}
 
-            {/* نوار معامله‌ی زنده (نمونه) */}
-            <div className="mx-auto mt-2.5 max-w-6xl px-2.5">
-              <div className="flex items-center gap-3 rounded-xl border border-white/10 bg-[#131722] px-3 py-2 shadow-[0_6px_20px_rgba(0,0,0,0.35)]">
-                <div className="shrink-0 text-right leading-tight">
-                  <div className="flex items-center gap-1.5 text-[11px]">
-                    <span className="font-bold text-cyan-300">خرید</span>
-                    <span className="text-white/55">نمونه</span>
-                  </div>
-                  <div className="text-xs font-black text-cyan-300 tabular-nums">
-                    76,000 <span className="text-[10px] font-medium">تومان</span>
-                  </div>
-                </div>
-
-                <div className="h-7 w-px shrink-0 bg-white/10" />
-
-                <div className="min-w-0 flex-1 text-left leading-tight" dir="ltr">
-                  <div className="truncate text-xs font-bold text-white">
-                    AWP | Safari Mesh
-                  </div>
-                  <div className="text-[10px] text-white/50" dir="rtl">
-                    ۱۳ دقیقه پیش
-                  </div>
-                </div>
-
-                <div className="flex size-10 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-cyan-300">
-                  <Store className="size-5" />
-                </div>
-              </div>
-            </div>
+            {/* نوار کشیدنی خریدهای اخیر (نمونه) */}
+            <LiveTradesBar />
 
             {/* هدر اصلی */}
             <header className="sticky top-0 z-30 mx-auto mt-2.5 max-w-6xl px-2.5">
@@ -279,32 +464,34 @@ function RootComponent() {
                   <HeaderLoginButton />
                 </div>
 
-                {/* نوار ۵ آمار افقی (نمونه) */}
-                <div className="mt-2.5 flex items-center gap-3 overflow-x-auto border-t border-white/10 pt-2.5 lg:grid lg:grid-cols-5 lg:gap-2">
-                  {HEADER_STATS.map((s) => {
-                    const Icon = s.icon;
-                    return (
-                      <div
-                        key={s.label}
-                        className="flex shrink-0 items-center gap-2 lg:justify-center"
-                      >
-                        <span
-                          className={`flex size-9 shrink-0 items-center justify-center rounded-xl ring-1 ${s.bg} ${s.color}`}
+                {/* نوار ۵ آمار افقی (نمونه) - در صفحه شاپ مارکت جمع می‌شود */}
+                {!isMarket && (
+                  <div className="mt-2.5 flex items-center gap-3 overflow-x-auto border-t border-white/10 pt-2.5 lg:grid lg:grid-cols-5 lg:gap-2">
+                    {HEADER_STATS.map((s) => {
+                      const Icon = s.icon;
+                      return (
+                        <div
+                          key={s.label}
+                          className="flex shrink-0 items-center gap-2 lg:justify-center"
                         >
-                          <Icon className="size-4" />
-                        </span>
-                        <div className="leading-tight">
-                          <div className="text-[10px] text-white/55">
-                            {s.label}
-                          </div>
-                          <div className="text-sm font-black text-white tabular-nums">
-                            {s.value}
+                          <span
+                            className={`flex size-9 shrink-0 items-center justify-center rounded-xl ring-1 ${s.bg} ${s.color}`}
+                          >
+                            <Icon className="size-4" />
+                          </span>
+                          <div className="leading-tight">
+                            <div className="text-[10px] text-white/55">
+                              {s.label}
+                            </div>
+                            <div className="text-sm font-black text-white tabular-nums">
+                              {s.value}
+                            </div>
                           </div>
                         </div>
-                      </div>
-                    );
-                  })}
-                </div>
+                      );
+                    })}
+                  </div>
+                )}
 
                 {/* منوی همبرگری موبایل */}
                 {menuOpen && (
@@ -335,29 +522,31 @@ function RootComponent() {
                 )}
               </div>
 
-              {/* ردیف دسترسی سریع بدون قاب */}
-              <div className="mt-2 flex items-center gap-5 overflow-x-auto px-2 py-2 lg:hidden">
-                {QUICK_LINKS.map((item) => {
-                  const Icon = item.icon;
-                  const active = pathname === item.to;
-                  return (
-                    <Link
-                      key={item.to}
-                      to={item.to}
-                      className={`flex shrink-0 items-center gap-1.5 text-sm font-bold transition ${
-                        active ? "text-cyan-300" : "text-white/85 hover:text-white"
-                      }`}
-                    >
-                      <Icon className={`size-4 ${active ? "text-cyan-300" : item.accent}`} />
-                      <span>{item.label}</span>
-                    </Link>
-                  );
-                })}
-              </div>
+              {/* ردیف دسترسی سریع بدون قاب - در صفحه شاپ مارکت جمع می‌شود */}
+              {!isMarket && (
+                <div className="mt-2 flex items-center gap-5 overflow-x-auto px-2 py-2 lg:hidden">
+                  {QUICK_LINKS.map((item) => {
+                    const Icon = item.icon;
+                    const active = pathname === item.to;
+                    return (
+                      <Link
+                        key={item.to}
+                        to={item.to}
+                        className={`flex shrink-0 items-center gap-1.5 text-sm font-bold transition ${
+                          active ? "text-cyan-300" : "text-white/85 hover:text-white"
+                        }`}
+                      >
+                        <Icon className={`size-4 ${active ? "text-cyan-300" : item.accent}`} />
+                        <span>{item.label}</span>
+                      </Link>
+                    );
+                  })}
+                </div>
+              )}
             </header>
 
             {/* محتوای هر صفحه */}
-            <main className="mx-auto max-w-6xl px-2.5 pb-28 pt-2 lg:pb-10">
+            <main ref={mainRef} className="mx-auto max-w-6xl px-2.5 pb-28 pt-2 lg:pb-10">
               <Outlet />
             </main>
 
